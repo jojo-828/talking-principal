@@ -54,14 +54,24 @@ button.act:active{transform:scale(.94)}
 body.debug .zone{outline:2px solid red;background:rgba(255,0,0,.15)}
 
 button{touch-action:none;-webkit-tap-highlight-color:transparent}button:active{transform:scale(.94)}#runner,#catcher,#gamemenu{touch-action:none;overscroll-behavior:none}
-#runner,#catcher{overflow-y:auto}
-@media(min-width:500px){#runner,#catcher{left:50%;right:auto;transform:translateX(-50%);width:420px}}
+@media(max-height:600px){#runner{padding-top:2vh!important}#catcher{padding-top:1vh!important}#rjump,#rduck{width:60px!important;height:60px!important;font-size:22px!important}#ccanvas{width:min(100%,calc(46dvh*6/5))!important}#rcanvas{width:min(100%,calc(40dvh*6/5))!important}#rreplay{margin-bottom:4px!important}#rclose{margin-bottom:8px!important}}
+@media(min-width:500px){#runner,#catcher{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:420px;height:min(92dvh,840px);border-radius:32px;overflow:hidden}}
+#achbtn{position:relative}#achdot{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#ef4444;display:none}
+#toast{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translate(-50%,calc(-100% - 24px - env(safe-area-inset-top)));opacity:0;z-index:90;background:#223;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px;box-shadow:0 8px 24px #0005;transition:transform .35s ease,opacity .35s ease;pointer-events:none;max-width:92vw;text-align:center}
+#toast.on{transform:translate(-50%,0);opacity:1}
+#achmenu{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:60;touch-action:none;overscroll-behavior:none}
+#achgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.achcell{background:#f2f4f6;border-radius:14px;padding:10px 8px;font-size:14px;font-weight:700;color:#223}
+.achcell small{display:block;font-weight:600;color:#667;margin-top:2px}
+.achcell.locked{opacity:.45}
+#manfx.speaking{animation:speakPulse .45s ease-in-out infinite alternate;filter:drop-shadow(0 0 14px rgba(59,130,246,.75))}@keyframes speakPulse{from{transform:scale(1)}to{transform:scale(1.035) translateY(-4px)}}
+#quotebtn{position:absolute;top:8px;right:10px;bottom:auto;z-index:9;border:1px solid #ffffff99;border-radius:999px;background:#ffffffdd;padding:7px 12px;font-size:14px;font-weight:700;color:#223;box-shadow:0 3px 10px rgba(0,0,0,.12)}
 #bubble-wrap{flex:0 0 auto;min-height:52px;display:flex;align-items:flex-end;justify-content:center;padding:4px 12px 10px;z-index:10}
 </style>
 </head>
 <body>
 <div id="phone">
-  <div id="top"><div id="title">Talking Wong <small style="font-weight:600;color:#667">v0.9-beta</small></div><button class="icon-btn" id="bgbtn" title="背景">🖼️</button><span id="stats" style="background:#fff;border-radius:999px;padding:5px 10px;font-weight:700">🍖50 ⚡80</span><button id="slimbtn" style="display:none;border:0;background:#ffe9c9;border-radius:999px;padding:5px 12px;font-weight:700">一鍵瘦身</button><span id="coins" style="background:#fff;border-radius:999px;padding:5px 10px;font-weight:700">🪙0</span><button class="icon-btn" id="mutebtn">🔊</button><div id="hearts" style="font-size:18px">❤️❤️❤️</div></div>
+  <div id="top"><div id="title">Talking Wong <small style="font-weight:600;color:#667">v0.9-beta</small></div><button class="icon-btn" id="bgbtn" title="背景">🖼️</button><span id="stats" style="background:#fff;border-radius:999px;padding:5px 10px;font-weight:700">🍖50 ⚡80</span><button id="slimbtn" style="display:none;border:0;background:#ffe9c9;border-radius:999px;padding:5px 12px;font-weight:700">一鍵瘦身</button><span id="coins" style="background:#fff;border-radius:999px;padding:5px 10px;font-weight:700">🪙0</span><button class="icon-btn" id="mutebtn">🔊</button><button class="icon-btn" id="achbtn" title="成就">🏆<span id="achdot"></span></button><div id="hearts" style="font-size:18px">❤️❤️❤️</div></div>
   <div id="bubble-wrap"><div id="bubble">撳我啦。</div></div>
   <div id="stage">
     <div id="char-box"><div id="manwrap"><div id="manfx"><img id="man" src="wink.webp" alt="校長"></div></div>
@@ -69,7 +79,7 @@ button{touch-action:none;-webkit-tap-highlight-color:transparent}button:active{t
     <div class="zone" id="zbelly" data-part="belly"></div>
     <div class="zone" id="zfeet" data-part="feet"></div>
     </div>
-  <div id="hint">👆 試下撳頭、肚、腳</div></div>
+  <div id="hint">👆 試下撳頭、肚、腳</div><button id="quotebtn" title="校長金句">💬 金句</button></div>
   <div id="dim"></div>
   <div id="controls"><div id="foodmenu"><button data-food="丸子串" data-emoji="🍡"><span>🍡</span>丸子串<small style="display:block;font-weight:600;color:#667">🪙3 · 🍖+8</small></button><button data-food="餃子" data-emoji="🥟"><span>🥟</span>餃子<small style="display:block;font-weight:600;color:#667">🪙3 · 🍖+8</small></button><button data-food="珍珠奶茶" data-emoji="🧋"><span>🧋</span>珍珠奶茶<small style="display:block;font-weight:600;color:#667">🪙3 · 🍖+8</small></button><button data-food="漢堡包" data-emoji="🍔"><span>🍔</span>漢堡包<small style="display:block;font-weight:600;color:#667">🪙8 · 🍖+24</small></button><button data-food="蛋糕" data-emoji="🍰"><span>🍰</span>蛋糕<small style="display:block;font-weight:600;color:#667">🪙8 · 🍖+24</small></button><button data-food="咖啡" data-emoji="☕"><span>☕</span>咖啡<small style="display:block;font-weight:600;color:#667">🪙5 · ⚡+25 · 🍖+3</small></button></div>
   <div id="bar">
@@ -79,6 +89,12 @@ button{touch-action:none;-webkit-tap-highlight-color:transparent}button:active{t
     <button class="act" id="gamebtn"><span>🏃</span>小遊戲</button><button class="act" id="sleepbtn"><span>😴</span>瞓覺</button>
   </div></div>
 </div>
+<div id="toast"></div>
+<div id="achmenu"><div style="background:#fff;border-radius:20px;padding:24px;text-align:center;width:88vw;max-width:360px;max-height:86dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y">
+<div style="font-size:20px;font-weight:700;margin-bottom:16px">🏆 成就</div>
+<div id="achgrid"></div>
+<button id="achclose" style="border:0;background:none;color:#888;font-size:15px">關閉</button>
+</div></div>
 <div id="gamemenu" style="position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:60;font-family:inherit">
 <div style="background:#fff;border-radius:20px;padding:24px;text-align:center;width:78vw;max-width:320px">
 <div style="font-size:20px;font-weight:700;margin-bottom:16px">玩邊隻小遊戲？</div>
@@ -88,8 +104,8 @@ button{touch-action:none;-webkit-tap-highlight-color:transparent}button:active{t
 </div></div>
 
 <div id="runner" style="display:none;position:fixed;inset:0;background:#b5b8ba;z-index:50;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:12vh;font-family:inherit;box-sizing:border-box">
-<div style="font-size:22px;font-weight:700;margin-bottom:8px">校長跑酷 <span id="rscore">0</span> <small>最高 <span id="rbest">0</span></small></div>
-<canvas id="rcanvas" width="720" height="600" style="aspect-ratio:6/5;width:min(100vw,480px,calc(52dvh*6/5));height:auto;background:#b5b8ba;touch-action:none"></canvas>
+<div style="font-size:22px;font-weight:700;margin-bottom:8px">校長跑酷 <span id="rscore">0</span> <small>最高 <span id="rbest">0</span></small> <button id="rpause" style="border:0;border-radius:999px;background:#fff;padding:6px 14px;font-size:16px">⏸</button></div>
+<canvas id="rcanvas" width="720" height="600" style="aspect-ratio:6/5;width:min(100%,480px,calc(52dvh*6/5));max-width:100%;height:auto;background:#b5b8ba;touch-action:none"></canvas>
 <div style="margin-top:10px;color:#444">⬆️跳 ⬇️蹲</div>
 <div style="display:flex;gap:16px;margin-top:auto;margin-bottom:12px">
 <button id="rjump" style="width:84px;height:84px;border:0;border-radius:50%;background:#fff;font-size:30px">⬆️</button>
@@ -98,8 +114,8 @@ button{touch-action:none;-webkit-tap-highlight-color:transparent}button:active{t
 </div>
 
 <div id="catcher" style="position:fixed;inset:0;background:#b5b8ba;display:none;flex-direction:column;align-items:center;justify-content:flex-end;padding-top:8vh;padding-bottom:env(safe-area-inset-bottom);z-index:50;font-family:inherit;box-sizing:border-box">
-<div style="font-size:22px;font-weight:700">接現金 <span id="cscore">0</span> ❤️<span id="clives">3</span> 最高<span id="cbest">0</span></div>
-<canvas id="ccanvas" width="720" height="600" style="aspect-ratio:6/5;width:min(100vw,480px,calc(62dvh*6/5));margin-top:auto;height:auto;background:#b5b8ba;touch-action:none"></canvas>
+<div style="font-size:22px;font-weight:700">接現金 <span id="cscore">0</span> ❤️<span id="clives">3</span> 最高<span id="cbest">0</span> <button id="cpause" style="border:0;border-radius:999px;background:#fff;padding:6px 14px;font-size:16px">⏸</button></div>
+<canvas id="ccanvas" width="720" height="600" style="aspect-ratio:6/5;width:min(100%,480px,calc(62dvh*6/5));max-width:100%;margin-top:auto;height:auto;background:#b5b8ba;touch-action:none"></canvas>
 <div style="font-size:14px;color:#444">左右拖校長，接住現金，唔好接鐵砧</div>
 <div id="cover" style="display:none;position:absolute;inset:0;background:rgba(16,24,40,.65);align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#fff;z-index:5"><div style="background:rgba(34,40,55,.95);border-radius:20px;padding:28px 36px;text-align:center"><img src="faint.webp" alt="暈咗嘅校長" onerror="this.style.display='none'" style="max-height:28dvh;object-fit:contain;margin-bottom:8px"><div id="cfinal" style="font-size:20px;font-weight:700;margin-bottom:16px"></div><button id="creplay" style="border:0;border-radius:999px;padding:12px 32px;background:linear-gradient(135deg,#ff8a5b,#ff5b7f);color:#fff;font-size:17px;font-weight:700">再玩</button></div></div><button id="cclose" style="margin-top:auto;margin-bottom:calc(16px + env(safe-area-inset-bottom));border:0;border-radius:999px;padding:12px 28px;background:#fff;font-size:16px">返去</button>
 </div><script>
@@ -109,35 +125,88 @@ function readInt(k,d,mn,mx){let v=parseInt(Store.get(k,String(d)),10);if(!Number
 const imgs={};
 ['happy','angry','surprised','sad','wink','talk','think','sleep','run1','jump','fall','chair','duck','eraser','catch','iron','fat1','fat2','fat3','faint','bg'].forEach(n=>{const i=new Image();i.src=n+'.webp';imgs[n]=i;});
 const rimgs=imgs;
+/* OPTIONAL_ASSETS: 未畫好嘅圖保持 false，唔預載以免 404；補圖後先改 true（Part B 用） */
+const OPTIONAL_ASSETS={run2:true,talk_open:true,cash:false,item_coffee:false,item_coin:false,item_moneybag:false,item_alarm:false,item_shieldcap:false};
 let coins=readInt('twcoins',0,0,999999),satiety=readInt('twsat',50,0,160),energy=readInt('twenergy',80,0,100);
-try{const _sv=JSON.parse(Store.get('tw_save_v1','null'));if(_sv&&_sv.schemaVersion===1){if(Number.isFinite(_sv.coins))coins=Math.max(0,Math.min(999999,Math.floor(_sv.coins)));if(Number.isFinite(_sv.sat))satiety=Math.max(0,Math.min(160,Math.floor(_sv.sat)));if(Number.isFinite(_sv.energy))energy=Math.max(0,Math.min(100,Math.floor(_sv.energy)));}}catch(e){}
-function saveState(){coins=Math.min(999999,Math.max(0,Math.floor(coins)));Store.set('twcoins',coins);Store.set('twsat',satiety);Store.set('twenergy',energy);Store.set('tw_save_v1',JSON.stringify({schemaVersion:1,coins,sat:satiety,energy}));document.getElementById('coins').textContent='🪙'+coins;}
-let muted=Store.get('twmuted','0')==='1';
+let best=readInt('twbest',0,0,999999),cbest=readInt('twcbest',0,0,999999);
+let muted=Store.get('twmuted','0')==='1',bgOn=Store.get('twbg','0')==='1';
+let ach={},achSeen=true,stat={headCoins:0,brokeCount:0,slimCount:0,coffeeCount:0,talkCount:0,ironHits:0};
+const clampInt=(v,mn,mx,d)=>Number.isFinite(v)?Math.max(mn,Math.min(mx,Math.floor(v))):d;
+try{const _sv=JSON.parse(Store.get('tw_save_v1','null'));
+if(_sv&&(_sv.schemaVersion===1||_sv.schemaVersion===2)){
+coins=clampInt(_sv.coins,0,999999,coins);satiety=clampInt(_sv.sat,0,160,satiety);energy=clampInt(_sv.energy,0,100,energy);
+if(_sv.schemaVersion===2){best=clampInt(_sv.best,0,999999,best);cbest=clampInt(_sv.cbest,0,999999,cbest);
+if(typeof _sv.muted==='boolean')muted=_sv.muted;if(typeof _sv.bg==='boolean')bgOn=_sv.bg;
+if(_sv.ach&&typeof _sv.ach==='object')Object.keys(_sv.ach).forEach(k=>{if(_sv.ach[k])ach[k]=true;});
+achSeen=_sv.achSeen!==false;
+if(_sv.stat&&typeof _sv.stat==='object')Object.keys(stat).forEach(k=>{stat[k]=clampInt(_sv.stat[k],0,999999,0);});}
+}}catch(e){}
+const ACH=[
+{id:'first_pet',name:'好感爆燈',desc:'摸頭連按 3 下',reward:5,prog:()=>[Math.min(3,combo.head),3]},
+{id:'head_coin_5',name:'萬人迷校長',desc:'摸頭派錢 5 次',reward:15,prog:()=>[Math.min(5,stat.headCoins),5]},
+{id:'mad_1',name:'記大過預備',desc:'整到校長嬲到爆',reward:5,prog:()=>[ach.mad_1?1:0,1]},
+{id:'broke_3',name:'窮鬼校長',desc:'唔夠錢買嘢 3 次',reward:10,prog:()=>[Math.min(3,stat.brokeCount),3]},
+{id:'fat_max',name:'西裝爆鈕',desc:'飽腹度去到 160',reward:10,prog:()=>[Math.min(160,satiety),160]},
+{id:'slim_3',name:'減肥達人',desc:'一鍵瘦身 3 次',reward:15,prog:()=>[Math.min(3,stat.slimCount),3]},
+{id:'coffee_5',name:'續命咖啡',desc:'買咖啡 5 杯',reward:10,prog:()=>[Math.min(5,stat.coffeeCount),5]},
+{id:'talk_3',name:'複讀機啟動',desc:'講嘢／金句 3 次',reward:10,prog:()=>[Math.min(3,stat.talkCount),3]},
+{id:'run_30',name:'走廊飛人',desc:'跑酷單局 30 分',reward:15,prog:()=>[Math.min(30,best),30]},
+{id:'run_80',name:'學界紀錄',desc:'跑酷單局 80 分',reward:30,prog:()=>[Math.min(80,best),80]},
+{id:'catch_15',name:'財政司長',desc:'接現金單局 15 分',reward:15,prog:()=>[Math.min(15,cbest),15]},
+{id:'iron_3',name:'鐵頭功',desc:'中鐵砧 3 次',reward:10,prog:()=>[Math.min(3,stat.ironHits),3]}];
+function saveState(){coins=clampInt(coins,0,999999,0);satiety=clampInt(satiety,0,160,50);energy=clampInt(energy,0,100,80);best=clampInt(best,0,999999,0);cbest=clampInt(cbest,0,999999,0);
+Store.set('twcoins',coins);Store.set('twsat',satiety);Store.set('twenergy',energy);Store.set('twbest',best);Store.set('twcbest',cbest);Store.set('twmuted',muted?'1':'0');Store.set('twbg',bgOn?'1':'0');
+Store.set('tw_save_v1',JSON.stringify({schemaVersion:2,coins,sat:satiety,energy,best,cbest,muted,bg:bgOn,ach,achSeen,stat}));
+document.getElementById('coins').textContent='🪙'+coins;updateAchDot();}
+function updateAchDot(){const d=document.getElementById('achdot');if(d)d.style.display=achSeen?'none':'block';}
+const toastQueue=[];let toastBusy=false;
+function showToast(text){toastQueue.push(text);if(toastBusy)return;toastBusy=true;const el=document.getElementById('toast');
+const next=()=>{const t=toastQueue.shift();if(t===undefined){toastBusy=false;el.classList.remove('on');return;}el.textContent=t;el.classList.add('on');setTimeout(()=>{el.classList.remove('on');setTimeout(next,360);},2400);};next();}
+function unlockAch(id,silent){if(ach[id])return;const def=ACH.find(a=>a.id===id);if(!def)return;ach[id]=true;coins+=def.reward;achSeen=false;saveState();if(!silent){playSfx('ach');showToast('🏆 已解鎖：'+def.name+' +🪙'+def.reward);}}
+/* 舊存檔補解鎖：靜默標記＋照派一次，即寫 v2，唔彈 toast，唔重複派 */
+if(best>=30)unlockAch('run_30',true);if(best>=80)unlockAch('run_80',true);if(cbest>=15)unlockAch('catch_15',true);
+saveState();
 let AC=null;function unlockAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume().catch(()=>{});}catch(e){}return AC;}function beep(f,d){if(muted)return;try{unlockAudio();if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+
+function playSfx(name){if(muted)return;try{unlockAudio();if(!AC)return;const t=AC.currentTime;
+const tone=(f0,f1,d,type,vol,delay)=>{const o=AC.createOscillator(),g=AC.createGain(),s=t+(delay||0);o.type=type||'sine';o.frequency.setValueAtTime(f0,s);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),s+d);g.gain.setValueAtTime(vol||.14,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d+.02);};
+const noise=(d,vol,delay)=>{const s=t+(delay||0);const len=Math.floor(AC.sampleRate*d),buf=AC.createBuffer(1,len,AC.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);const src=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter();src.buffer=buf;f.type='lowpass';f.frequency.value=900;g.gain.setValueAtTime(vol||.2,s);g.gain.exponentialRampToValueAtTime(.001,s+d);src.connect(f);f.connect(g);g.connect(AC.destination);src.start(s);};
+if(name==='jump')tone(320,760,.18,'sine',.13);
+else if(name==='duck')tone(220,120,.12,'triangle',.12);
+else if(name==='hit'||name==='iron'){noise(.25,.25);tone(160,55,.3,'square',.16);}
+else if(name==='cash'){tone(880,880,.09,'sine',.13);tone(1320,1320,.14,'sine',.13,.08);}
+else if(name==='pet'||name==='heartUp'){tone(660,880,.14,'sine',.12);tone(990,990,.16,'sine',.1,.1);}
+else if(name==='hurt'||name==='mad')tone(220,90,.35,'sawtooth',.13);
+else if(name==='feed'){noise(.08,.12);noise(.08,.12,.14);}
+else if(name==='coin'||name==='ach'){tone(1046,1046,.1,'triangle',.13);tone(1568,1568,.2,'triangle',.13,.09);}
+}catch(e){}}
 let rBob=0,lastSatCost=0,rSpawn=0,rTime=0,cSpawn=0,cTargetX=180,cReason='';
+let rItems=[],rEarned=0,rInv=0,rPaused=false,rCount=0,rShake=0,rFlash=0,rFloats=[],rMilestone=0,rSpeedFlash=0;
+let cCombo=0,cSlow=0,cShield=false,cPaused=false,cShake=0,cFlash=0,cMissFlash=0,cFloats=[];
+const optImgs={};function optImg(key,file){if(!OPTIONAL_ASSETS[key])return null;if(!optImgs[key]){const i=new Image();i.src=file;optImgs[key]=i;}const i=optImgs[key];return(i.complete&&i.naturalWidth>0)?i:null;}
 const man=document.getElementById('man'),bubble=document.getElementById('bubble'),phone=document.getElementById('phone'),
 hint=document.getElementById('hint'),foodmenu=document.getElementById('foodmenu');
-let mode='idle';let modeTimer=null;
+let mode='idle';let modeTimer=null;let isPlayingVoice=false;
 function imgReady(k){return imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth>0;}
 function getIdleSrc(){const fk=satiety>145?'fat3':satiety>130?'fat2':satiety>100?'fat1':null;if(fk)return imgReady(fk)?imgs[fk].src:fk+'.webp';return imgReady('wink')?imgs.wink.src:'wink.webp';}
-function setMode(next){if(modeTimer){clearTimeout(modeTimer);modeTimer=null;}clearTimers();if(mode==='sleeping')document.getElementById('dim').classList.remove('on');if(mode==='recording'&&next!=='recording')stopRecording(true);mode=next;if(next!=='idle')foodmenu.classList.remove('open');if(next==='sleeping'){stopRecording(true);document.getElementById('dim').classList.add('on');man.src=imgReady('sleep')?imgs.sleep.src:'sleep.webp';bubble.textContent='瞓一陣先……💤';modeTimer=setTimeout(()=>{energy=Math.min(100,energy+30);updStats();setMode('idle');show('wink','瞓醒喇！');},6000);}else if(next==='mad'){stopRecording(true);man.src=imgReady('angry')?imgs.angry.src:'angry.webp';combo.head=combo.belly=combo.feet=0;bubble.textContent='夠喇！校長嬲到爆喇！';const fx=document.getElementById('manfx');fx.classList.remove('shake','jump','wiggle');void fx.offsetWidth;fx.classList.add('shake');burst('💢',50,42);modeTimer=setTimeout(()=>{hearts=3;setHearts();setMode('idle');show('wink','算啦，原諒你一次。','wiggle','❤️');},2600);}else if(next==='minigame'){stopRecording(true);}else if(next==='idle'){man.src=getIdleSrc();resetIdle();}}let timer=null,idle=null,hearts=3,combo={head:0,belly:0,feet:0};
+function setMode(next){if(modeTimer){clearTimeout(modeTimer);modeTimer=null;}clearTimers();if(mode==='sleeping')document.getElementById('dim').classList.remove('on');if(mode==='recording'&&next!=='recording')stopRecording(true);mode=next;if(next!=='idle')foodmenu.classList.remove('open');if(next==='sleeping'){stopRecording(true);document.getElementById('dim').classList.add('on');man.src=imgReady('sleep')?imgs.sleep.src:'sleep.webp';bubble.textContent='瞓一陣先……💤';modeTimer=setTimeout(()=>{energy=Math.min(100,energy+30);updStats();setMode('idle');show('wink','瞓醒喇！');},6000);}else if(next==='mad'){playSfx('mad');stopRecording(true);unlockAch('mad_1');man.src=imgReady('angry')?imgs.angry.src:'angry.webp';combo.head=combo.belly=combo.feet=0;bubble.textContent='夠喇！校長嬲到爆喇！';const fx=document.getElementById('manfx');fx.classList.remove('shake','jump','wiggle');void fx.offsetWidth;fx.classList.add('shake');burst('💢',50,42);modeTimer=setTimeout(()=>{hearts=3;setHearts();setMode('idle');show('wink','算啦，原諒你一次。','wiggle','❤️');},2600);}else if(next==='minigame'){stopRecording(true);}else if(next==='idle'){man.src=getIdleSrc();resetIdle();}}let timer=null,idle=null,hearts=3,combo={head:0,belly:0,feet:0};
 function setHearts(){document.getElementById('hearts').textContent='❤️'.repeat(Math.max(0,hearts))+'🤍'.repeat(Math.max(0,3-hearts));}
 function burst(emoji,x,y){while(phone.querySelectorAll('.float').length>15)phone.querySelector('.float').remove();for(let i=0;i<5;i++){const s=document.createElement('div');s.className='float';s.textContent=emoji;
 s.style.left=((x||50)+(Math.random()*16-8))+'%';s.style.top=((y||42)+(Math.random()*8-4))+'%';phone.appendChild(s);setTimeout(()=>s.remove(),1150);}}
 function clearTimers(){if(timer)clearTimeout(timer);if(idle)clearTimeout(idle);timer=idle=null;}
-function resetIdle(){if(idle)clearTimeout(idle);idle=setTimeout(()=>{if(mode==='idle')show('think','嗯……諗緊嘢。');},9000);}
-function show(k,text,cls,fx,ev){if(mode!=='idle')return;
+function resetIdle(){if(idle)clearTimeout(idle);idle=setTimeout(()=>{if(mode==='idle'&&!isPlayingVoice){const s=statusLine();if(s)show(s[0],s[1]);else show('think','嗯……諗緊嘢。');}},9000);}
+function show(k,text,cls,fx,ev){if(mode!=='idle')return;if(isPlayingVoice)endVoice(false);
   clearTimers();
   if(imgReady(k))man.src=imgs[k].src;else man.src=k+'.webp';
   bubble.textContent=text;
   const fxEl=document.getElementById('manfx');fxEl.classList.remove('shake','jump','wiggle');void fxEl.offsetWidth;if(cls)fxEl.classList.add(cls);
   if(fx){let x=50,y=42;if(ev&&ev.clientX){const r=phone.getBoundingClientRect();x=(ev.clientX-r.left)/r.width*100;y=(ev.clientY-r.top)/r.height*100;}burst(fx,x,y);}
   resetIdle();
-  timer=setTimeout(()=>{if(mode==='idle'){man.src=getIdleSrc();bubble.textContent='撳我啦。';}},2400);
+  timer=setTimeout(()=>{if(mode==='idle'&&!isPlayingVoice){man.src=getIdleSrc();bubble.textContent='撳我啦。';}},2400);
 }
 const lastTaps={};function tap(kind){const now=Date.now();Object.keys(combo).forEach(k=>{if(k!==kind)combo[k]=0;});if(now-(lastTaps[kind]||0)>1800)combo[kind]=0;lastTaps[kind]=now;combo[kind]++;hint.classList.add('hidden');return combo[kind];}
-function loseHeart(ev){if(mode==='mad')return true;hearts=Math.max(0,hearts-1);setHearts();if(hearts<=0){setMode('mad');return true;}return false;}
-if(location.search.includes('debug=1'))document.body.classList.add('debug');document.addEventListener('visibilitychange',()=>{if(document.hidden){rLast=0;cLast=0;stopRecording(true);clearCurAudio();}});function fitCharBox(){const s=document.getElementById('stage'),box=document.getElementById('char-box');if(!s||!box)return;const w=Math.min(s.clientWidth,s.clientHeight*0.75);box.style.width=w+'px';box.style.height=(w*4/3)+'px';}window.addEventListener('resize',fitCharBox);if(window.ResizeObserver)new ResizeObserver(fitCharBox).observe(document.getElementById('stage'));fitCharBox();resetIdle();setHearts();
+function loseHeart(ev){if(mode==='mad')return true;playSfx('hurt');hearts=Math.max(0,hearts-1);setHearts();if(hearts<=0){setMode('mad');return true;}return false;}
+if(location.search.includes('debug=1'))document.body.classList.add('debug');document.addEventListener('visibilitychange',()=>{if(document.hidden){rLast=0;cLast=0;if(rOn&&!rDead){rPaused=true;document.getElementById('rpause').textContent='▶️';}if(cOn&&!cOver){cPaused=true;document.getElementById('cpause').textContent='▶️';}stopRecording(true);clearCurAudio();}});function fitCharBox(){const s=document.getElementById('stage'),box=document.getElementById('char-box');if(!s||!box)return;const w=Math.min(s.clientWidth,s.clientHeight*0.75);box.style.width=w+'px';box.style.height=(w*4/3)+'px';}window.addEventListener('resize',fitCharBox);if(window.ResizeObserver)new ResizeObserver(fitCharBox).observe(document.getElementById('stage'));fitCharBox();resetIdle();setHearts();
 function timeGreeting(){const h=new Date().getHours();
   if(h<6)return['sleep','咁夜仲唔瞓？校長都要休息。'];
   if(h<9)return['talk','早晨！返學唔好遲到。'];
@@ -146,37 +215,62 @@ function timeGreeting(){const h=new Date().getHours();
   if(h<18)return['wink','下午好，專心上堂。'];
   if(h<22)return['happy','放學喇，做完功課先好玩。'];
   return['think','夜喇，差唔多要瞓喇。'];}
-man.onerror=()=>{bubble.textContent='圖片載入唔到，重新開過個檔案。';};const greet=timeGreeting();man.src=imgReady(greet[0])?imgs[greet[0]].src:greet[0]+'.webp';bubble.textContent=greet[1];
+man.onerror=()=>{bubble.textContent='圖片載入唔到：'+(man.getAttribute('src')||'未知檔案');};const greet=timeGreeting();man.src=imgReady(greet[0])?imgs[greet[0]].src:greet[0]+'.webp';bubble.textContent=greet[1];
 
+
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const lines={head:['嗯？摸我個頭做乜？','個頭唔係俾你摸㗎。','小心整亂我個髮型。','摸多下試下？','校長個頭好矜貴㗎。','係咪想幫我按摩呀？'],
+belly:['哈哈，痕呀！','唔好篤我個肚腩！','我啱啱食飽咋。','篤多下就記大過。','個肚係校長嘅尊嚴。'],
+feet:['嘩！踩到我！','我對皮鞋好貴㗎！','唔好踩校長隻腳！','再踩就罰企走廊。','哎呀，痛呀！']};
+function statusLine(){if(satiety<30)return['sad','肚餓喇，餵我食啲嘢啦。'];if(energy<30)return['sleep','好攰呀，想瞓一陣。'];if(satiety>100)return['sad','我肥咗好多，唔好再餵喇。'];return null;}
 const zoneHandlers={head:e=>{const n=tap('head');
-  if(n>=3){if(hearts>=3){combo.head=0;const _diff=Date.now()-readInt('twheadcoin',0,0,9999999999999);if(_diff>=0&&_diff<60000){show('happy','好感度已滿！','wiggle','❤️',e);return;}Store.set('twheadcoin',Date.now());coins+=1;coins=Math.min(999999,coins);saveState();show('happy','好感度已滿！派你1蚊。','wiggle','🪙',e);}else{hearts=Math.min(3,hearts+1);combo.head=0;setHearts();show('happy','摸夠喇，好感上升！','wiggle','❤️',e);}}
-  else show('surprised','嗯？摸我個頭做乜？','','🤔',e);},
+  if(n>=3){unlockAch('first_pet');if(hearts>=3){combo.head=0;const _diff=Date.now()-readInt('twheadcoin',0,0,9999999999999);if(_diff>=0&&_diff<60000){playSfx('pet');show('happy','好感度已滿！','wiggle','❤️',e);return;}Store.set('twheadcoin',Date.now());coins+=1;stat.headCoins++;saveState();if(stat.headCoins>=5)unlockAch('head_coin_5');playSfx('coin');show('happy','好感度已滿！派你1蚊。','wiggle','🪙',e);}else{hearts=Math.min(3,hearts+1);combo.head=0;setHearts();playSfx('heartUp');show('happy','摸夠喇，好感上升！','wiggle','❤️',e);}}
+  else{playSfx('pet');show('surprised',pick(lines.head),'','🤔',e);}},
 belly:e=>{const n=tap('belly');
   if(n>=4){if(!loseHeart(e))show('angry','篤夠未呀！','shake','💢',e);}
   else if(n===3)show('think','你係咪有咩企圖？','','🤔',e);
-  else show('happy','哈哈，痕呀！','wiggle','❤️',e);},
+  else show('happy',pick(lines.belly),'wiggle','❤️',e);},
 feet:e=>{const n=tap('feet');
   if(n>=3){if(!loseHeart(e))show('angry','再踩就記大過！','shake','💢',e);}
-  else show('surprised','嘩！踩到我！','jump','❗',e);}};
+  else show('surprised',pick(lines.feet),'jump','❗',e);}};
 document.getElementById('char-box').addEventListener('pointerdown',e=>{if(mode!=='idle')return;const z=e.target.closest('.zone');if(z)zoneHandlers[z.dataset.part](e);});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#foodmenu')&&!e.target.closest('#feed'))foodmenu.classList.remove('open');});document.getElementById('feed').onclick=()=>{if(mode!=='idle')return;hint.classList.add('hidden');foodmenu.classList.toggle('open');};
 foodmenu.querySelectorAll('button').forEach(b=>b.onclick=e=>{if(mode!=='idle')return;foodmenu.classList.remove('open');const f=b.dataset.food,em=b.dataset.emoji;
-  {const price=f==='咖啡'?5:f==='漢堡包'||f==='蛋糕'?8:3;if(f==='咖啡'&&energy>=100&&satiety>=160){show('sad','精力已滿！','shake',em,e);return;}if(satiety>=160&&f!=='咖啡'){show('sad','食唔落喇！','shake',em,e);return;}if(coins<price){show('sad','冇錢買'+f+'喇，去玩小遊戲賺錢啦。','shake',em,e);return;}coins-=price;if(f==='咖啡')energy=Math.min(100,energy+25);satiety=Math.min(160,satiety+(f==='咖啡'?3:f==='漢堡包'||f==='蛋糕'?24:8));updStats();
-show('happy',satiety>145?'我已經肥到件西裝都爆鈕喇！':satiety>130?'唔好再餵喇，我肥咗好多……':satiety>115?'肚腩出晒嚟喇……':satiety>100?'有啲飽，再食就肥喇。':'多謝，'+f+'幾好食。','wiggle',em,e);}});
+  {const price=f==='咖啡'?5:f==='漢堡包'||f==='蛋糕'?8:3;if(f==='咖啡'&&energy>=100&&satiety>=160){show('sad','精力已滿！','shake',em,e);return;}if(satiety>=160&&f!=='咖啡'){show('sad','食唔落喇！','shake',em,e);return;}if(coins<price){stat.brokeCount++;saveState();if(stat.brokeCount>=3)unlockAch('broke_3');show('sad','冇錢買'+f+'喇，去玩小遊戲賺錢啦。','shake',em,e);return;}coins-=price;if(f==='咖啡'){energy=Math.min(100,energy+25);stat.coffeeCount++;if(stat.coffeeCount>=5)unlockAch('coffee_5');}satiety=Math.min(160,satiety+(f==='咖啡'?3:f==='漢堡包'||f==='蛋糕'?24:8));updStats();if(satiety>=160)unlockAch('fat_max');
+playSfx('feed');show('happy',satiety>145?'我已經肥到件西裝都爆鈕喇！':satiety>130?'唔好再餵喇，我肥咗好多……':satiety>115?'肚腩出晒嚟喇……':satiety>100?'有啲飽，再食就肥喇。':'多謝，'+f+'幾好食。','wiggle',em,e);}});
 document.getElementById('sleepbtn').onclick=()=>{if(mode==='mad'||mode==='minigame')return;if(mode==='sleeping'){setMode('idle');show('wink','瞓醒喇！');return;}setMode('sleeping');};
 const quotes=['同學，要守紀律。','我今日未飲咖啡，唔好搞我。','功課做完未？未就唔好撳我。','校長都想放假。','你再篤我，我就記你大過。','呢間學校我話事。','我件西裝好貴，唔好整污糟。','邊個喺走廊跑？係我。','開會開到想瞓覺。','你知唔知校長室張梳化幾舒服？'];
-let rec=null,isStartingMic=false,curAudio=null,curAudioUrl=null,micReqId=0,recTimer=null;
-function clearCurAudio(){if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null;}if(curAudioUrl){URL.revokeObjectURL(curAudioUrl);curAudioUrl=null;}}
+function playFallbackQuote(){stat.talkCount++;saveState();if(stat.talkCount>=3)unlockAch('talk_3');show('talk',pick(quotes),'wiggle','💬');}
+document.getElementById('quotebtn').onclick=()=>{if(isStartingMic||mode==='recording'){stopRecording(true);return;}if(mode!=='idle'||isPlayingVoice)return;playFallbackQuote();};
+let rec=null,isStartingMic=false,curAudio=null,curAudioUrl=null,micReqId=0,recTimer=null,voiceSource=null,voiceGain=null,talkAltTimer=null,voiceReqId=0;
+function endVoice(restore){voiceReqId++;const was=isPlayingVoice;isPlayingVoice=false;if(talkAltTimer){clearInterval(talkAltTimer);talkAltTimer=null;}document.getElementById('manfx').classList.remove('speaking');if(voiceSource){try{voiceSource.onended=null;voiceSource.stop();}catch(e){}voiceSource=null;}voiceGain=null;if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null;}if(curAudioUrl){URL.revokeObjectURL(curAudioUrl);curAudioUrl=null;}if(was&&restore&&mode==='idle'){man.src=getIdleSrc();bubble.textContent='撳我啦。';resetIdle();}}
+function clearCurAudio(){endVoice(true);}
+function beginVoice(){clearTimers();isPlayingVoice=true;document.getElementById('manfx').classList.add('speaking');if(OPTIONAL_ASSETS.talk_open){optImg('talk_open','talk_open.webp');let open=false;talkAltTimer=setInterval(()=>{const oi=optImg('talk_open','talk_open.webp');if(!oi)return;open=!open;man.src=open?oi.src:(imgReady('talk')?imgs.talk.src:'talk.webp');},220);}}
+async function playVoice(blob){const myVoice=++voiceReqId;
+  beginVoice();
+  try{unlockAudio();if(!AC)throw new Error('no AC');if(AC.state==='suspended')await AC.resume();
+    const buf=await AC.decodeAudioData(await blob.arrayBuffer());
+    if(!isPlayingVoice||myVoice!==voiceReqId)return;
+    const src=AC.createBufferSource();src.buffer=buf;src.playbackRate.value=1.45;
+    voiceGain=AC.createGain();voiceGain.gain.value=muted?0:1;src.connect(voiceGain);voiceGain.connect(AC.destination);
+    voiceSource=src;src.onended=()=>{if(voiceSource===src){voiceSource=null;endVoice(true);}};src.start();return;
+  }catch(e){if(!isPlayingVoice||myVoice!==voiceReqId)return;voiceSource=null;voiceGain=null;}
+  /* fallback <audio> */
+  try{curAudioUrl=URL.createObjectURL(blob);const a=new Audio(curAudioUrl);curAudio=a;a.muted=muted;a.preload='auto';a.playsInline=true;a.setAttribute('playsinline','');a.volume=1;a.playbackRate=1.45;try{a.preservesPitch=false;a.webkitPreservesPitch=false;a.mozPreservesPitch=false;}catch(e){}
+  a.onended=()=>{if(curAudio===a)endVoice(true);};
+  let fell=false;const fb=()=>{if(fell||curAudio!==a)return;fell=true;try{a.pause();a.currentTime=0;a.playbackRate=1;try{a.preservesPitch=true;}catch(e){}a.play().catch(()=>{if(curAudio===a)endVoice(true);});}catch(e){if(curAudio===a)endVoice(true);}};
+  a.onerror=fb;a.play().catch(fb);}catch(err){endVoice(true);}
+}
 function stopRecording(silent){micReqId++;isStartingMic=false;if(recTimer){clearTimeout(recTimer);recTimer=null;}if(silent)clearCurAudio();if(rec&&rec.state==='recording'){rec._silent=!!silent;try{rec.stop()}catch(e){try{rec.stream&&rec.stream.getTracks().forEach(t=>t.stop())}catch(_){}rec=null;const _b=document.getElementById('talk');_b.classList.remove('recording');_b.innerHTML='<span>🎤</span>講嘢';if(mode==='recording')setMode('idle');}}}
 document.getElementById('talk').onclick=async e=>{
   const btn=e.currentTarget;
   if(rec&&rec.state==='recording'){stopRecording(false);return;}
   if(mode!=='idle'||isStartingMic)return;
-  if(!navigator.mediaDevices||!window.MediaRecorder){show('talk',quotes[Math.floor(Math.random()*quotes.length)],'wiggle','💬');return;}
+  if(!navigator.mediaDevices||!window.MediaRecorder){playFallbackQuote();return;}
   isStartingMic=true;const myReq=++micReqId;
   let stream;
   try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});}
-  catch(err){if(myReq!==micReqId||mode!=='idle')return;isStartingMic=false;show('talk',quotes[Math.floor(Math.random()*quotes.length)],'wiggle','💬');return;}
+  catch(err){if(myReq!==micReqId||mode!=='idle')return;isStartingMic=false;playFallbackQuote();return;}
   if(myReq!==micReqId||mode!=='idle'){stream.getTracks().forEach(t=>t.stop());isStartingMic=false;return;}
   isStartingMic=false;clearCurAudio();
   const localChunks=[];let localRec;
@@ -184,7 +278,7 @@ document.getElementById('talk').onclick=async e=>{
     const _mime=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});localRec=new MediaRecorder(stream,_mime?{mimeType:_mime}:undefined);
     localRec._silent=false;
     localRec.ondataavailable=x=>{if(x.data&&x.data.size)localChunks.push(x.data);};
-    localRec.onerror=()=>stopRecording(true);
+    localRec.onerror=()=>{if(rec===localRec)stopRecording(true);};
     localRec.onstop=()=>{
       stream.getTracks().forEach(t=>t.stop());
       const isCurrent=(rec===localRec);
@@ -195,14 +289,13 @@ document.getElementById('talk').onclick=async e=>{
       if(localRec._silent){if(mode==='recording')setMode('idle');return;}
       if(mode==='recording')setMode('idle');
       const blob=new Blob(localChunks,localRec.mimeType?{type:localRec.mimeType}:undefined);
-      if(!blob.size){show('sad','聽唔到，再講一次啦。','shake');return;}
-      clearCurAudio();
+      if(!blob.size){show('sad','聽唔到，再講一次啦。','shake');return;}stat.talkCount++;saveState();if(stat.talkCount>=3)unlockAch('talk_3');
       show('talk','等我重複你講嘅嘢！','wiggle');
-      try{unlockAudio();curAudioUrl=URL.createObjectURL(blob);const a=new Audio(curAudioUrl);curAudio=a;a.muted=muted;a.preload='auto';a.playsInline=true;a.setAttribute('playsinline','');a.volume=1;a.playbackRate=1.45;try{a.preservesPitch=false;a.webkitPreservesPitch=false;a.mozPreservesPitch=false;}catch(e){}a.onended=()=>{if(curAudio===a)clearCurAudio();};let _fell=false;const _fallback=()=>{if(_fell||curAudio!==a)return;_fell=true;try{a.pause();a.currentTime=0;a.playbackRate=1;try{a.preservesPitch=true;}catch(e){}a.play().catch(()=>{if(curAudio===a)clearCurAudio();});}catch(e){if(curAudio===a)clearCurAudio();}};a.onerror=_fallback;a.play().catch(_fallback);}catch(err){clearCurAudio();}
+      playVoice(blob);
     };
     rec=localRec;
     localRec.start();
-  }catch(err){stream.getTracks().forEach(t=>t.stop());if(rec===localRec)rec=null;isStartingMic=false;show('talk',quotes[Math.floor(Math.random()*quotes.length)],'wiggle','💬');return;}
+  }catch(err){stream.getTracks().forEach(t=>t.stop());if(rec===localRec)rec=null;isStartingMic=false;playFallbackQuote();return;}
   setMode('recording');
   btn.classList.add('recording');btn.innerHTML='<span>⏹</span>講完撳停';bubble.textContent='講啦，我聽緊……';
   recTimer=setTimeout(()=>{if(rec===localRec&&localRec.state==='recording')stopRecording(false);},15000);
@@ -211,75 +304,147 @@ document.getElementById('talk').onclick=async e=>{
 
 let rAnimId=0,cAnimId=0,rDuckReleaseTimer=null;let rOn=false,rDuck=false,rY=0,rV=0,rObs=[],rScore=0,rSpeed=300,rDead=false;
 const rc=document.getElementById('rcanvas'),rx=rc.getContext('2d');
-function rReset(){rSpawn=0;clearTimeout(rDuckReleaseTimer);rDuckReleaseTimer=null;document.getElementById('rreplay').style.display='none';rDuck=false;rBob=0;rTime=0;rHolding=false;rLast=0;rBuffer=0;rTouchY=0;document.getElementById('rbest').textContent=readInt('twbest',0,0,999999);rY=0;rV=0;rObs=[];rScore=0;rSpeed=300;rDead=false;}
+function rReset(){rItems=[];rEarned=0;rInv=0;rPaused=false;rCount=0;rShake=0;rFlash=0;rFloats=[];rMilestone=0;rSpeedFlash=0;document.getElementById('rpause').textContent='⏸';rSpawn=0;clearTimeout(rDuckReleaseTimer);rDuckReleaseTimer=null;document.getElementById('rreplay').style.display='none';rDuck=false;rBob=0;rTime=0;rHolding=false;rLast=0;rBuffer=0;rTouchY=0;document.getElementById('rbest').textContent=best;rY=0;rV=0;rObs=[];rScore=0;rSpeed=300;rDead=false;}
 function drawW(img,targetH,fallbackW){return(img&&img.complete&&img.naturalWidth>0&&img.naturalHeight>0)?targetH*img.naturalWidth/img.naturalHeight:fallbackW;}
 function shrink(b,px,pt,pb){const dx=b.w*px,dt=b.h*pt,db=b.h*pb;return{x:b.x+dx,y:b.y+dt,w:b.w-dx*2,h:b.h-dt-db};}
 function hitBox(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
 /* AABB shrink (x,top,bottom): player .22/.10/.05 chair .14/.14/.05 eraser .12/.12/.10 cash .04/.06/0 iron .24/.18/.06 — forgiving, ?debug=1 shows boxes */
 function pHurt(img){const hh=rDead?90:(rDuck?85:120);const bob=rDead?0:rBob;return shrink({x:30,y:262-hh+rY-bob,w:drawW(img,hh,50),h:hh},0.22,0.10,0.05);}
 function oHurt(o){return o.air?shrink({x:o.x,y:262-128,w:drawW(rimgs.eraser,32,64),h:32},0.12,0.12,0.10):shrink({x:o.x,y:262-62,w:drawW(rimgs.chair,62,40),h:62},0.14,0.14,0.05);}
-let rLast=0;function rLoop(now){if(!rOn)return;now=now||performance.now();const dt=rLast?Math.min(Math.max((now-rLast)/1000,0),0.05):1/60;rLast=now;rTime+=dt;
- rx.setTransform(2,0,0,2,0,0);rx.clearRect(0,0,360,300);rx.fillStyle='#9a9da0';rx.fillRect(0,262,360,3);rx.fillStyle='#00000018';for(let i=0;i<12;i++)rx.fillRect((i*40-(rTime*120)%40),266,20,4);
+let rLast=0;function rLoop(now){if(!rOn)return;now=now||performance.now();const rawDt=rLast?Math.min(Math.max((now-rLast)/1000,0),0.05):1/60;rLast=now;
+ const frozen=rPaused||rCount>0;const dt=frozen?0:rawDt;
+ if(rCount>0){rCount-=rawDt;if(rCount<=0){rCount=0;rLast=0;}}
+ if(!frozen)rTime+=dt;
+ const sc0=Math.floor(rScore/10),phase=Math.floor(sc0/50)%3;
+ rx.setTransform(2,0,0,2,0,0);rx.clearRect(0,0,360,300);
+ if(rShake>0){rShake=Math.max(0,rShake-rawDt);rx.translate((Math.random()*2-1)*6*rShake*4,(Math.random()*2-1)*4*rShake*4);}
+ /* corridor parallax */
+ rx.fillStyle=['#cfe8f7','#f7d9b0','#2b3350'][phase];rx.fillRect(-10,-10,380,272);
+ const off1=(rTime*rSpeed*0.25)%90,off2=(rTime*rSpeed*0.5)%120;
+ rx.fillStyle=phase===2?'#ffe9a8':'#ffffffcc';
+ for(let i=-1;i<6;i++){rx.fillRect(i*90-off1,28,52,64);rx.strokeStyle='#00000033';rx.strokeRect(i*90-off1,28,52,64);rx.beginPath();rx.moveTo(i*90-off1+26,28);rx.lineTo(i*90-off1+26,92);rx.stroke();}
+ rx.fillStyle='#2f5d50';for(let i=-1;i<4;i++)rx.fillRect(i*120-off2+10,112,76,48);
+ rx.fillStyle='#ffffffaa';rx.font='11px sans-serif';rx.textAlign='left';for(let i=-1;i<4;i++)rx.fillText('守紀律',i*120-off2+18,138);
+ rx.fillStyle='#8a94a6';for(let i=-1;i<5;i++){rx.fillRect(i*90-off2,196,58,66);rx.fillStyle='#6b7484';rx.fillRect(i*90-off2+26,222,5,14);rx.fillStyle='#8a94a6';}
+ rx.fillStyle='#9a9da0';rx.fillRect(-10,262,380,40);rx.fillStyle='#00000018';for(let i=0;i<12;i++)rx.fillRect((i*40-(rTime*rSpeed)%40),266,20,4);
  let img=rimgs.run1;
- if(!rDead){rScore+=dt*60;rSpeed=Math.min(300+rScore/10,620);
-  rSpawn+=dt;const gap=Math.max(0.75,1.17-Math.floor(rScore/300)*0.083);if(rSpawn>=gap&&(rSpawn=0,true)&&(!rObs.length||rObs[rObs.length-1].x<370-rSpeed*0.5))rObs.push({x:370,air:Math.random()<0.5});
-  rObs.forEach(o=>o.x-=rSpeed*dt);rObs=rObs.filter(o=>o.x>-60);
-  rV+=3240*dt;rY+=rV*dt;if(rY>0){rY=0;rV=0;if(rBuffer>0){rV=-840;rBuffer=0;}}if(rBuffer>0)rBuffer=Math.max(0,rBuffer-dt);
-  rBob=(!rDuck&&rY===0)?Math.abs(Math.sin(rTime*10))*5:0;img=rDead?rimgs.fall:(rDuck?rimgs.duck:(rY<0?rimgs.jump:rimgs.run1));for(const o of rObs){const hit=hitBox(pHurt(img),oHurt(o));if(hit){rDead=true;if(navigator.vibrate)navigator.vibrate(80);const rr=document.getElementById('rreplay');rr.style.display='block';rr.textContent='撞到喇！分數'+Math.floor(rScore/10)+' 再玩';coins+=(Math.floor(rScore/10)>=10?Math.max(1,Math.floor(Math.floor(rScore/10)/20)):0);coins=Math.min(999999,coins);saveState();const sc=Math.floor(rScore/10);if(sc>(readInt('twbest',0,0,999999))){Store.set('twbest',sc);document.getElementById('rbest').textContent=sc;}break;}}
+ if(!rDead&&!frozen){rScore+=dt*60;rSpeed=Math.min(300+rScore/10,620);
+  const sc=Math.floor(rScore/10);if(sc>=50&&Math.floor(sc/50)>rMilestone){rMilestone=Math.floor(sc/50);rSpeedFlash=1.2;}
+  if(rInv>0)rInv=Math.max(0,rInv-dt);
+  rSpawn+=dt;const gap=Math.max(0.75,1.17-Math.floor(rScore/300)*0.083);
+  if(rSpawn>=gap&&(rSpawn=0,true)&&(!rObs.length||rObs[rObs.length-1].x<370-rSpeed*0.5)){rObs.push({x:370,air:Math.random()<0.5});
+    if(Math.random()<0.4){const ix=370+150+Math.random()*80;if(!rObs.some(o=>Math.abs(o.x-ix)<90))rItems.push({x:ix,y:Math.random()<0.5?150:215,kind:Math.random()<0.7?'coin':'coffee'});}}
+  rObs.forEach(o=>o.x-=rSpeed*dt);rObs=rObs.filter(o=>o.x>-Math.max(100,drawW(rimgs.eraser,32,64)));
+  rItems.forEach(o=>o.x-=rSpeed*dt);rItems=rItems.filter(o=>o.x>-40);
+  rV+=3240*dt;rY+=rV*dt;if(rY>0){rY=0;rV=0;if(rBuffer>0){rV=-840;playSfx('jump');rBuffer=0;}}if(rBuffer>0)rBuffer=Math.max(0,rBuffer-dt);
+  rBob=(!rDuck&&rY===0)?Math.abs(Math.sin(rTime*10))*5:0;
+  img=rDuck?rimgs.duck:(rY<0?rimgs.jump:rimgs.run1);
+  /* items */
+  rItems=rItems.filter(o=>{if(hitBox(pHurt(img),{x:o.x-15,y:o.y-15,w:30,h:30})){if(o.kind==='coin'){coins=Math.min(999999,coins+1);rEarned+=1;playSfx('coin');rFloats.push({t:'+1🪙',x:o.x,y:o.y-24,life:0.9,c:'#b8860b'});saveState();}else{rInv=3;playSfx('heartUp');rFloats.push({t:'無敵！',x:o.x,y:o.y-24,life:0.9,c:'#d97706'});}return false;}return true;});
+  for(const o of rObs){const hit=hitBox(pHurt(img),oHurt(o));if(hit&&rInv<=0){rDead=true;rShake=0.35;rFlash=0.25;rFloats.push({t:'💥',x:70,y:150,life:1,c:'#dc2626'});playSfx('hit');if(navigator.vibrate)navigator.vibrate(80);const sc2=Math.floor(rScore/10);const bonus=sc2>=10?Math.max(1,Math.floor(sc2/20)):0;coins=Math.min(999999,coins+bonus);rEarned+=bonus;const rr=document.getElementById('rreplay');rr.style.display='block';rr.textContent='撞到喇！分數'+sc2+' 🪙+'+rEarned+' 再玩';if(sc2>best){best=sc2;document.getElementById('rbest').textContent=sc2;}saveState();if(sc2>=30)unlockAch('run_30');if(sc2>=80)unlockAch('run_80');break;}}
  }
  document.getElementById('rscore').textContent=Math.floor(rScore/10);
  const bob=(!rDead&&!rDuck&&rY===0)?Math.abs(Math.sin(rTime*10))*5:0;rBob=bob;
- img=rDead?rimgs.fall:(rDuck?rimgs.duck:(rY<0?rimgs.jump:rimgs.run1));
- const hh=rDead?90:(rDuck?85:120);if(img.complete&&img.naturalWidth>0){const ww=hh*img.width/img.height;rx.drawImage(img,30,262-hh+rY-bob,ww,hh);}else{rx.fillStyle='#3b82f6';rx.fillRect(30,262-hh+rY-bob,50,hh);}
+ const run2=optImg('run2','run2.webp');
+ img=rDead?rimgs.fall:(rDuck?rimgs.duck:(rY<0?rimgs.jump:((run2&&Math.floor(rTime*8)%2)?run2:rimgs.run1)));
+ const hh=rDead?90:(rDuck?85:120);
+ /* foot shadow */
+ rx.fillStyle='rgba(0,0,0,.25)';rx.beginPath();rx.ellipse(30+drawW(img,hh,50)/2,266,Math.max(14,drawW(img,hh,50)*0.32*(1+rY/300)),6,0,0,Math.PI*2);rx.fill();
+ if(rInv>0){rx.strokeStyle='rgba(255,190,0,.9)';rx.lineWidth=3;rx.beginPath();rx.ellipse(30+drawW(img,hh,50)/2,262-hh/2+rY-bob,drawW(img,hh,50)*0.62,hh*0.55,0,0,Math.PI*2);rx.stroke();rx.fillStyle=phase===2?'#fde047':'#92400e';rx.font='bold 13px sans-serif';rx.textAlign='left';rx.fillText('無敵 '+rInv.toFixed(1),8,20);}
+ if(img.complete&&img.naturalWidth>0){const ww=hh*img.width/img.height;rx.drawImage(img,30,262-hh+rY-bob,ww,hh);}else{rx.fillStyle='#3b82f6';rx.fillRect(30,262-hh+rY-bob,50,hh);}
  for(const o of rObs){if(o.air){if(rimgs.eraser.complete&&rimgs.eraser.naturalWidth>0)rx.drawImage(rimgs.eraser,o.x,262-128,drawW(rimgs.eraser,32,64),32);else{rx.fillStyle='#fff';rx.fillRect(o.x,262-128,64,32);}}else if(rimgs.chair.complete&&rimgs.chair.naturalWidth>0){const cw=62*rimgs.chair.width/rimgs.chair.height;rx.drawImage(rimgs.chair,o.x,262-62,cw,62);}else{rx.fillStyle='#92400e';rx.fillRect(o.x,262-62,40,62);}}
- if(rDead){rx.fillStyle='rgba(34,40,55,.88)';rx.beginPath();rx.roundRect(55,65,250,120,18);rx.fill();rx.fillStyle='#fff';rx.font='bold 22px sans-serif';rx.textAlign='center';rx.fillText('撞到喇！',180,102);rx.font='16px sans-serif';rx.fillStyle='#ffd166';rx.fillText('分數 '+Math.floor(rScore/10),180,132);rx.fillStyle='#cbd5e1';rx.font='14px sans-serif';rx.fillText('最高 '+(readInt('twbest',0,0,999999)),180,156);}
- if(location.search.includes('debug=1')){const dw=drawW(img,hh,50);rx.save();rx.setLineDash([5,4]);rx.strokeStyle='#fff';rx.lineWidth=1.5;rx.strokeRect(30,262-hh+rY-bob,dw,hh);rx.setLineDash([]);rx.strokeStyle='lime';const pb=pHurt(img);rx.strokeRect(pb.x,pb.y,pb.w,pb.h);rx.strokeStyle='red';for(const o of rObs){const ob=oHurt(o);rx.strokeRect(ob.x,ob.y,ob.w,ob.h);}rx.restore();}
+ rx.textAlign='center';rx.textBaseline='middle';
+ for(const o of rItems){const oi=o.kind==='coin'?optImg('item_coin','item_coin.webp'):optImg('item_coffee','item_coffee.webp');if(oi)rx.drawImage(oi,o.x-16,o.y-16,32,32);else{rx.font='26px sans-serif';rx.fillText(o.kind==='coin'?'🪙':'☕',o.x,o.y);}}
+ if(rSpeedFlash>0){rSpeedFlash=Math.max(0,rSpeedFlash-rawDt);rx.fillStyle='rgba(220,38,38,'+Math.min(1,rSpeedFlash)+')';rx.font='bold 30px sans-serif';rx.fillText('加速！',180,60);}
+ rFloats=rFloats.filter(f=>{f.life-=rawDt;f.y-=34*rawDt;rx.fillStyle=f.c;rx.font='bold 20px sans-serif';rx.fillText(f.t,f.x,f.y);return f.life>0;});
+ if(rFlash>0){rFlash=Math.max(0,rFlash-rawDt);rx.fillStyle='rgba(220,38,38,'+(rFlash*1.4)+')';rx.fillRect(-10,-10,380,320);}
+ if(rDead){rx.fillStyle='rgba(34,40,55,.88)';rx.beginPath();rx.roundRect(55,55,250,140,18);rx.fill();rx.fillStyle='#fff';rx.font='bold 22px sans-serif';rx.fillText('撞到喇！',180,92);rx.font='16px sans-serif';rx.fillStyle='#ffd166';rx.fillText('分數 '+Math.floor(rScore/10)+'　🪙+'+rEarned,180,124);rx.fillStyle='#cbd5e1';rx.font='14px sans-serif';rx.fillText('最高 '+best,180,152);}
+ if(rPaused){rx.fillStyle='rgba(20,24,36,.55)';rx.fillRect(-10,-10,380,320);rx.fillStyle='#fff';rx.font='bold 30px sans-serif';rx.fillText('⏸ 暫停',180,150);}
+ if(rCount>0){rx.fillStyle='rgba(20,24,36,.45)';rx.fillRect(-10,-10,380,320);rx.fillStyle='#fff';rx.font='bold 54px sans-serif';rx.fillText(String(Math.ceil(rCount)),180,150);}
+ if(location.search.includes('debug=1')){const dw=drawW(img,hh,50);rx.save();rx.setLineDash([5,4]);rx.strokeStyle='#fff';rx.lineWidth=1.5;rx.strokeRect(30,262-hh+rY-bob,dw,hh);rx.setLineDash([]);rx.strokeStyle='lime';const pb=pHurt(img);rx.strokeRect(pb.x,pb.y,pb.w,pb.h);rx.strokeStyle='red';for(const o of rObs){const ob=oHurt(o);rx.strokeRect(ob.x,ob.y,ob.w,ob.h);}rx.strokeStyle='gold';for(const o of rItems)rx.strokeRect(o.x-15,o.y-15,30,30);rx.restore();}
  rAnimId=requestAnimationFrame(rLoop);}
 let rTouchY=0,rHolding=false,rBuffer=0;const rEl=document.getElementById('runner');
-rEl.addEventListener('pointerdown',e=>{if(e.target.closest('#rclose,#rreplay,#rjump,#rduck'))return;try{rEl.setPointerCapture(e.pointerId)}catch(_){}clearTimeout(rDuckReleaseTimer);rDuckReleaseTimer=null;rTouchY=e.clientY;rHolding=true;if(rDead)return;if(rDuck){rDuck=false;if(rY===0)rV=-840;else rBuffer=0.13;return;}if(rY===0)rV=-840;else rBuffer=0.13;});
-rEl.addEventListener('pointermove',e=>{if(!rHolding||rDead)return;if(e.clientY-rTouchY>18){rDuck=true;if(rY<0)rV=Math.max(rV,720);}else if(rTouchY-e.clientY>28&&rDuck){rDuck=false;if(rY===0)rV=-840;else rBuffer=0.13;}});
+rEl.addEventListener('pointerdown',e=>{if(e.target.closest('#rclose,#rreplay,#rjump,#rduck,#rpause'))return;if(rPaused||rCount>0)return;try{rEl.setPointerCapture(e.pointerId)}catch(_){}clearTimeout(rDuckReleaseTimer);rDuckReleaseTimer=null;rTouchY=e.clientY;rHolding=true;if(rDead)return;if(rDuck){rDuck=false;if(rY===0){rV=-840;playSfx('jump');}else rBuffer=0.13;return;}if(rY===0){rV=-840;playSfx('jump');}else rBuffer=0.13;});
+rEl.addEventListener('pointermove',e=>{if(!rHolding||rDead||rPaused||rCount>0)return;if(e.clientY-rTouchY>18){if(!rDuck)playSfx('duck');rDuck=true;if(rY<0)rV=Math.max(rV,720);}else if(rTouchY-e.clientY>28&&rDuck){rDuck=false;if(rY===0){rV=-840;playSfx('jump');}else rBuffer=0.13;}});
 rEl.addEventListener('pointercancel',()=>{rHolding=false;rDuck=false;clearTimeout(rDuckReleaseTimer);rDuckReleaseTimer=null;});rEl.addEventListener('pointerup',e=>{rHolding=false;if(rDuck){clearTimeout(rDuckReleaseTimer);rDuckReleaseTimer=setTimeout(()=>rDuck=false,350);}});
 
-function stopRunner(){rOn=false;cancelAnimationFrame(rAnimId);clearTimeout(rDuckReleaseTimer);rDuckReleaseTimer=null;rHolding=false;rDuck=false;document.getElementById('runner').style.display='none';}
-function stopCatcher(){cOn=false;cancelAnimationFrame(cAnimId);cDrag=false;document.getElementById('catcher').style.display='none';document.getElementById('cover').style.display='none';}
+function stopRunner(){rPaused=false;rCount=0;rOn=false;cancelAnimationFrame(rAnimId);clearTimeout(rDuckReleaseTimer);rDuckReleaseTimer=null;rHolding=false;rDuck=false;document.getElementById('runner').style.display='none';}
+function stopCatcher(){cPaused=false;cOn=false;cancelAnimationFrame(cAnimId);cDrag=false;document.getElementById('catcher').style.display='none';document.getElementById('cover').style.display='none';}
+document.getElementById('rpause').onclick=()=>{if(!rOn||rDead)return;if(rPaused){rPaused=false;rCount=3;rLast=0;document.getElementById('rpause').textContent='⏸';}else if(rCount<=0){rPaused=true;document.getElementById('rpause').textContent='▶️';}};
+document.getElementById('cpause').onclick=()=>{if(!cOn||cOver)return;cPaused=!cPaused;cLast=0;document.getElementById('cpause').textContent=cPaused?'▶️':'⏸';};
 function startGame(type){
   if(energy<10)return false;
   energy-=10;const before=satiety;satiety=Math.max(10,satiety-7);lastSatCost=before-satiety;updStats();
   document.getElementById('gamemenu').style.display='none';
   setMode('minigame');
   if(type==='run'){stopRunner();document.getElementById('runner').style.display='flex';rReset();rOn=true;rLast=0;rAnimId=requestAnimationFrame(rLoop);}
-  else{stopCatcher();cReason='';cSpawn=0;cLast=0;document.getElementById('catcher').style.display='flex';cScore=0;cItems=[];cLives=3;cOver=false;cX=180;cTargetX=180;document.getElementById('cscore').textContent=0;document.getElementById('clives').textContent=3;document.getElementById('cbest').textContent=readInt('twcbest',0,0,999999);cOn=true;cAnimId=requestAnimationFrame(cLoop);}
+  else{stopCatcher();cReason='';cSpawn=0;cLast=0;document.getElementById('catcher').style.display='flex';cScore=0;cItems=[];cLives=3;cOver=false;cCombo=0;cSlow=0;cShield=false;cPaused=false;cShake=0;cFlash=0;cMissFlash=0;cFloats=[];document.getElementById('cpause').textContent='⏸';cX=180;cTargetX=180;document.getElementById('cscore').textContent=0;document.getElementById('clives').textContent=3;document.getElementById('cbest').textContent=cbest;cOn=true;cAnimId=requestAnimationFrame(cLoop);}
   return true;
 }
 document.getElementById('rreplay').onclick=()=>{if(!startGame('run')){stopRunner();setMode('idle');show('sad','冇體力喇。','shake');}};
 document.getElementById('rclose').onclick=()=>{const early=!rDead&&Math.floor(rScore/10)<=3;stopRunner();if(early){energy=Math.min(100,energy+10);satiety=Math.min(160,satiety+lastSatCost);lastSatCost=0;updStats();}setMode('idle');if(early)show('sad','唔緊要，下次再嚟。');};
 
-let bgOn=Store.get('twbg','0')==='1';function applyBg(){document.getElementById('phone').style.background=bgOn?'#b5b8ba url(bg.webp) center/cover':'#b5b8ba';document.getElementById('bgbtn').classList.toggle('on',bgOn);}applyBg();document.getElementById('bgbtn').onclick=e=>{bgOn=!bgOn;Store.set('twbg',bgOn?'1':'0');applyBg();e.currentTarget.classList.toggle('on',bgOn);};
+function applyBg(){document.getElementById('phone').style.background=bgOn?'#b5b8ba url(bg.webp) center/cover':'#b5b8ba';document.getElementById('bgbtn').classList.toggle('on',bgOn);}applyBg();document.getElementById('bgbtn').onclick=()=>{bgOn=!bgOn;applyBg();saveState();};
 
-document.getElementById('rjump').addEventListener('pointerdown',e=>{e.stopPropagation();if(rDead){return;}if(rDuck){rDuck=false;if(rY===0)rV=-840;else rBuffer=0.13;}else if(rY===0)rV=-840;else rBuffer=0.13;});
-document.getElementById('rduck').addEventListener('pointerdown',e=>{e.stopPropagation();if(rDead)return;clearTimeout(rDuckReleaseTimer);rDuckReleaseTimer=null;rDuck=true;if(rY<0)rV=Math.max(rV,720);});
+document.getElementById('rjump').addEventListener('pointerdown',e=>{e.stopPropagation();if(rDead||rPaused||rCount>0){return;}if(rDuck){rDuck=false;if(rY===0){rV=-840;playSfx('jump');}else rBuffer=0.13;}else if(rY===0){rV=-840;playSfx('jump');}else rBuffer=0.13;});
+document.getElementById('rduck').addEventListener('pointerdown',e=>{e.stopPropagation();if(rDead||rPaused||rCount>0)return;clearTimeout(rDuckReleaseTimer);rDuckReleaseTimer=null;if(!rDuck)playSfx('duck');rDuck=true;if(rY<0)rV=Math.max(rV,720);});
 ['pointercancel','pointerleave'].forEach(ev=>document.getElementById('rduck').addEventListener(ev,()=>{rDuck=false;}));
 document.getElementById('rduck').addEventListener('pointerup',e=>{e.stopPropagation();rDuck=false;});
 
 
 let cOn=false,cX=180,cItems=[],cScore=0,cLives=3,cOver=false,cDrag=false;
 const cc=document.getElementById('ccanvas'),cx=cc.getContext('2d');
-function endCatcher(){cOver=true;cOn=false;const b=readInt('twcbest',0,0,999999);if(cScore>b)Store.set('twcbest',cScore);document.getElementById('cbest').textContent=Math.max(b,cScore);coins+=Math.floor(cScore/3);coins=Math.min(999999,coins);saveState();document.getElementById('cfinal').innerHTML=(cReason||'校長畀鐵砧揼暈咗！')+'<br>分數 '+cScore+' ／ 最高 '+Math.max(b,cScore)+'<br>賺咗 '+Math.floor(cScore/3)+' 蚊 🪙';document.getElementById('cover').style.display='flex';}
-let cLast=0;function cLoop(now){if(!cOn)return;now=now||performance.now();const dt=cLast?Math.min(Math.max((now-cLast)/1000,0),0.05):1/60;cLast=now;cX+=(cTargetX-cX)*Math.min(1,dt*18);cx.setTransform(2,0,0,2,0,0);cx.clearRect(0,0,360,300);
- cSpawn+=dt;if(cSpawn>=0.75&&(cSpawn=0,true))cItems.push({x:20+Math.random()*320,y:-20,bad:Math.random()<0.25});
- cItems.forEach(i=>i.y+=Math.min(180+cScore*3,540)*dt);
- cItems=cItems.filter(i=>{if(cOver)return false;if(hitBox(shrink({x:cX-drawW(rimgs.catch,140,50)/2,y:298-140,w:drawW(rimgs.catch,140,50),h:140},i.bad?0.24:0.04,i.bad?0.18:0.06,i.bad?0.06:0),{x:i.x-18,y:i.y-18,w:36,h:36})){if(i.bad){cReason='校長畀鐵砧揼暈咗！';cLives=Math.max(0,cLives-1);document.getElementById('clives').textContent=cLives;if(cLives<=0&&!cOver){endCatcher();}}else cScore++;document.getElementById('cscore').textContent=cScore;return false;}if(i.y>=305&&!i.bad){cReason='漏太多現金喇！';cLives=Math.max(0,cLives-1);document.getElementById('clives').textContent=cLives;if(cLives<=0&&!cOver){endCatcher();}}return i.y<305;});
- cx.font='28px sans-serif';cx.textAlign='center';
- cItems.forEach(i=>{if(i.bad){if(rimgs.iron&&rimgs.iron.complete&&rimgs.iron.naturalWidth>0){const _iw=drawW(rimgs.iron,36,36);cx.drawImage(rimgs.iron,i.x-_iw/2,i.y-18,_iw,36);}else cx.fillText('🪨',i.x,i.y);}else{cx.textBaseline='middle';cx.fillText('💵',i.x,i.y);}});
- cx.fillStyle='#9a9da0';cx.fillRect(0,298,360,3);if(rimgs.catch&&rimgs.catch.complete&&rimgs.catch.naturalWidth>0){const hh=140,ww=hh*rimgs.catch.width/rimgs.catch.height;cx.drawImage(rimgs.catch,cX-ww/2,298-hh,ww,hh);}else{cx.fillStyle='#3b82f6';cx.fillRect(cX-25,298-140,50,140);}
- if(location.search.includes('debug=1')){cx.save();cx.strokeStyle='lime';const _cb=shrink({x:cX-drawW(rimgs.catch,140,50)/2,y:298-140,w:drawW(rimgs.catch,140,50),h:140},0.04,0.06,0);cx.strokeRect(_cb.x,_cb.y,_cb.w,_cb.h);cx.strokeStyle='orange';const _nb=shrink({x:cX-drawW(rimgs.catch,140,50)/2,y:298-140,w:drawW(rimgs.catch,140,50),h:140},0.24,0.18,0.06);cx.strokeRect(_nb.x,_nb.y,_nb.w,_nb.h);cx.strokeStyle='red';cItems.forEach(i=>cx.strokeRect(i.x-18,i.y-18,36,36));cx.restore();}
+function endCatcher(){cOver=true;cOn=false;const b=cbest;if(cScore>cbest)cbest=cScore;document.getElementById('cbest').textContent=cbest;coins+=Math.floor(cScore/3);saveState();if(cScore>=15)unlockAch('catch_15');document.getElementById('cfinal').innerHTML=(cReason||'校長畀鐵砧揼暈咗！')+'<br>分數 '+cScore+' ／ 最高 '+Math.max(b,cScore)+'<br>🪙+'+Math.floor(cScore/3);document.getElementById('cover').style.display='flex';}
+function itemBox(i){const iw=i.bad?drawW(rimgs.iron,36,36):36;return{x:i.x-iw/2,y:i.y-18,w:iw,h:36};}
+let cLast=0;function cLoop(now){if(!cOn)return;now=now||performance.now();const rawDt=cLast?Math.min(Math.max((now-cLast)/1000,0),0.05):1/60;cLast=now;const dt=cPaused?0:rawDt;
+ if(!cPaused)cX+=(cTargetX-cX)*Math.min(1,dt*18);
+ cx.setTransform(2,0,0,2,0,0);cx.clearRect(0,0,360,300);
+ if(cShake>0){cShake=Math.max(0,cShake-rawDt);cx.translate((Math.random()*2-1)*6*cShake*4,(Math.random()*2-1)*4*cShake*4);}
+ cx.fillStyle='#cfe8f7';cx.fillRect(-10,-10,380,272);
+ if(!cPaused&&!cOver){
+  if(cSlow>0)cSlow=Math.max(0,cSlow-dt);
+  cSpawn+=dt;if(cSpawn>=0.75&&(cSpawn=0,true)){const r=Math.random();const kind=r<0.22?'iron':r<0.27?'bag':r<0.31?'alarm':r<0.35?'cap':'cash';cItems.push({x:20+Math.random()*320,y:-20,bad:kind==='iron',kind});}
+  const fall=Math.min(180+cScore*3,540)*(cSlow>0?0.5:1);
+  cItems.forEach(i=>i.y+=fall*dt);
+  cItems=cItems.filter(i=>{if(cOver)return false;
+   const box=shrink({x:cX-drawW(rimgs.catch,140,50)/2,y:298-140,w:drawW(rimgs.catch,140,50),h:140},i.bad?0.24:0.04,i.bad?0.18:0.06,i.bad?0.06:0);
+   if(hitBox(box,itemBox(i))){
+    if(i.kind==='iron'){if(cShield){cShield=false;playSfx('coin');cFloats.push({t:'擋住！',x:cX,y:150,life:1,c:'#2563eb'});}
+     else{playSfx('iron');cCombo=0;cShake=0.35;cFlash=0.25;cFloats.push({t:'-1❤️',x:cX,y:150,life:1,c:'#dc2626'});stat.ironHits++;saveState();if(stat.ironHits>=3)unlockAch('iron_3');cReason='校長畀鐵砧揼暈咗！';cLives=Math.max(0,cLives-1);document.getElementById('clives').textContent=cLives;if(cLives<=0&&!cOver)endCatcher();}}
+    else if(i.kind==='bag'){cScore+=3;playSfx('coin');cFloats.push({t:'+3',x:i.x,y:i.y-24,life:0.9,c:'#b8860b'});}
+    else if(i.kind==='alarm'){cSlow=4;playSfx('heartUp');cFloats.push({t:'減速！',x:i.x,y:i.y-24,life:0.9,c:'#2563eb'});}
+    else if(i.kind==='cap'){cShield=true;playSfx('heartUp');cFloats.push({t:'🎓 擋一次！',x:i.x,y:i.y-24,life:0.9,c:'#2563eb'});}
+    else{cCombo++;const mult=cCombo>=5?2:1;cScore+=mult;playSfx('cash');cFloats.push({t:'+'+mult,x:i.x,y:i.y-24,life:0.9,c:mult>1?'#d97706':'#15803d'});}
+    document.getElementById('cscore').textContent=cScore;return false;}
+   if(i.y>=305){if(i.kind==='cash'){cCombo=0;cMissFlash=0.3;playSfx('hurt');cFloats.push({t:'-1❤️',x:i.x,y:280,life:0.9,c:'#dc2626'});cReason='漏太多現金喇！';cLives=Math.max(0,cLives-1);document.getElementById('clives').textContent=cLives;if(cLives<=0&&!cOver)endCatcher();}return false;}
+   return true;});
+ }
+ cx.font='28px sans-serif';cx.textAlign='center';cx.textBaseline='middle';
+ const emoji={cash:'💵',bag:'💰',alarm:'⏰',cap:'🎓'};
+ cItems.forEach(i=>{if(i.bad){if(rimgs.iron&&rimgs.iron.complete&&rimgs.iron.naturalWidth>0){const _iw=drawW(rimgs.iron,36,36);cx.drawImage(rimgs.iron,i.x-_iw/2,i.y-18,_iw,36);}else cx.fillText('🪨',i.x,i.y);}
+  else{const key={cash:'cash',bag:'item_moneybag',alarm:'item_alarm',cap:'item_shieldcap'}[i.kind];const oi=optImg(key,key+'.webp');if(oi)cx.drawImage(oi,i.x-18,i.y-18,36,36);else cx.fillText(emoji[i.kind],i.x,i.y);}});
+ cx.fillStyle='#9a9da0';cx.fillRect(-10,298,380,14);
+ if(cMissFlash>0){cMissFlash=Math.max(0,cMissFlash-rawDt);cx.fillStyle='rgba(220,38,38,'+(cMissFlash*2)+')';cx.fillRect(-10,288,380,24);}
+ if(rimgs.catch&&rimgs.catch.complete&&rimgs.catch.naturalWidth>0){const hh=140,ww=hh*rimgs.catch.width/rimgs.catch.height;cx.drawImage(rimgs.catch,cX-ww/2,298-hh,ww,hh);}else{cx.fillStyle='#3b82f6';cx.fillRect(cX-25,298-140,50,140);}
+ if(cShield){const si=optImg('item_shieldcap','item_shieldcap.webp');if(si)cx.drawImage(si,cX-14,298-140-28,28,28);else{cx.font='30px sans-serif';cx.fillText('🎓',cX,298-140-14);}}
+ /* HUD combo/slow */
+ cx.textAlign='left';cx.font='bold 16px sans-serif';
+ if(cCombo>=2){cx.fillStyle=cCombo>=5?'#d97706':'#334155';cx.fillText('連擊 '+cCombo+(cCombo>=5?' ×2':''),8,20);}
+ if(cSlow>0){cx.fillStyle='#2563eb';cx.fillText('⏰ 減速 '+cSlow.toFixed(1),8,42);}
+ if(cCombo>=5){cx.fillStyle='rgba(217,119,6,'+(0.6+0.4*Math.sin(now/120))+')';cx.font='bold 24px sans-serif';cx.textAlign='center';cx.fillText('×2',180,34);}
+ cFloats=cFloats.filter(f=>{f.life-=rawDt;f.y-=34*rawDt;cx.fillStyle=f.c;cx.font='bold 20px sans-serif';cx.textAlign='center';cx.fillText(f.t,f.x,f.y);return f.life>0;});
+ if(cFlash>0){cFlash=Math.max(0,cFlash-rawDt);cx.fillStyle='rgba(220,38,38,'+(cFlash*1.4)+')';cx.fillRect(-10,-10,380,320);}
+ if(cPaused){cx.fillStyle='rgba(20,24,36,.55)';cx.fillRect(-10,-10,380,320);cx.fillStyle='#fff';cx.font='bold 30px sans-serif';cx.textAlign='center';cx.fillText('⏸ 暫停',180,150);}
+ if(location.search.includes('debug=1')){cx.save();cx.strokeStyle='lime';const _cb=shrink({x:cX-drawW(rimgs.catch,140,50)/2,y:298-140,w:drawW(rimgs.catch,140,50),h:140},0.04,0.06,0);cx.strokeRect(_cb.x,_cb.y,_cb.w,_cb.h);cx.strokeStyle='orange';const _nb=shrink({x:cX-drawW(rimgs.catch,140,50)/2,y:298-140,w:drawW(rimgs.catch,140,50),h:140},0.24,0.18,0.06);cx.strokeRect(_nb.x,_nb.y,_nb.w,_nb.h);cx.strokeStyle='red';cItems.forEach(i=>{const ib=itemBox(i);cx.strokeRect(ib.x,ib.y,ib.w,ib.h);});cx.restore();}
  if(!cOver)cAnimId=requestAnimationFrame(cLoop);}
-cc.addEventListener('pointerdown',e=>{try{cc.setPointerCapture(e.pointerId)}catch(_){}cDrag=true;const r=cc.getBoundingClientRect();cTargetX=cX=Math.max(30,Math.min(330,(e.clientX-r.left)/r.width*360));});
-cc.addEventListener('pointermove',e=>{if(!cDrag)return;const r=cc.getBoundingClientRect();cTargetX=Math.max(30,Math.min(330,(e.clientX-r.left)/r.width*360));});
-['pointerup','pointercancel','pointerleave'].forEach(ev=>cc.addEventListener(ev,()=>cDrag=false));
+const cEl=document.getElementById('catcher');
+function cDragTo(e){const r=cc.getBoundingClientRect();cTargetX=Math.max(30,Math.min(330,(e.clientX-r.left)/r.width*360));}
+cEl.addEventListener('pointerdown',e=>{if(cPaused||cOver)return;if(e.target.closest('#cclose,#cpause,#cover,#creplay'))return;try{cEl.setPointerCapture(e.pointerId)}catch(_){}cDrag=true;cDragTo(e);cX=cTargetX;});
+cEl.addEventListener('pointermove',e=>{if(!cDrag||cPaused||cOver)return;cDragTo(e);});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>cEl.addEventListener(ev,()=>cDrag=false));
 document.getElementById('cclose').onclick=()=>{const early=!cOver&&cScore===0&&cLives===3;stopCatcher();if(early){energy=Math.min(100,energy+10);satiety=Math.min(160,satiety+lastSatCost);lastSatCost=0;updStats();}setMode('idle');if(early)show('sad','唔緊要，下次再嚟。');};
 const gb=document.getElementById('gamebtn');
-gb.onclick=()=>{if(mode==='recording')stopRecording(true);if(mode==='sleeping'||mode==='mad'||mode==='minigame'||mode==='recording')return;document.getElementById('gamemenu').style.display='flex';};
+gb.onclick=()=>{if(isStartingMic||mode==='recording'){stopRecording(true);return;}if(mode==='sleeping'||mode==='mad'||mode==='minigame')return;document.getElementById('gamemenu').style.display='flex';};
 document.getElementById('pickrun').onclick=()=>{if(!startGame('run')){document.getElementById('gamemenu').style.display='none';show('sad','冇體力喇，瞓覺或者飲咖啡先。','shake');}};
 document.getElementById('pickcatch').onclick=()=>{if(!startGame('catch')){document.getElementById('gamemenu').style.display='none';show('sad','冇體力喇，瞓覺或者飲咖啡先。','shake');}};
 document.getElementById('pickcancel').onclick=()=>{document.getElementById('gamemenu').style.display='none';};
@@ -289,18 +454,24 @@ document.addEventListener('pointerdown',e=>{unlockAudio();if(e.target.closest('b
 
 
 document.addEventListener('keydown',e=>{if(e.repeat)return;
- if(rOn&&!rDead&&(e.key==='ArrowUp'||e.key===' '||e.key==='ArrowDown')){e.preventDefault();if(e.key==='ArrowDown'){rDuck=true;if(rY<0)rV=Math.max(rV,720);}else if(rDuck){rDuck=false;if(rY===0)rV=-840;else rBuffer=0.13;}else if(rY===0)rV=-840;else rBuffer=0.13;}
- if(cOn&&!cOver){if(e.key==='ArrowLeft')cTargetX=Math.max(30,cTargetX-24);if(e.key==='ArrowRight')cTargetX=Math.min(330,cTargetX+24);}
+ if(rOn&&!rDead&&!rPaused&&rCount<=0&&(e.key==='ArrowUp'||e.key===' '||e.key==='ArrowDown')){e.preventDefault();if(e.key==='ArrowDown'){clearTimeout(rDuckReleaseTimer);rDuckReleaseTimer=null;if(!rDuck)playSfx('duck');rDuck=true;if(rY<0)rV=Math.max(rV,720);}else if(rDuck){rDuck=false;if(rY===0){rV=-840;playSfx('jump');}else rBuffer=0.13;}else if(rY===0){rV=-840;playSfx('jump');}else rBuffer=0.13;}
+ if(cOn&&!cOver&&!cPaused){if(e.key==='ArrowLeft')cTargetX=Math.max(30,cTargetX-24);if(e.key==='ArrowRight')cTargetX=Math.min(330,cTargetX+24);}
 });
-document.addEventListener('keyup',e=>{if(e.key==='ArrowDown'&&rOn)rDuck=false;});
+document.addEventListener('keyup',e=>{if(e.key==='ArrowDown'&&rOn){clearTimeout(rDuckReleaseTimer);rDuckReleaseTimer=null;rDuck=false;}});
 
-document.getElementById('mutebtn').textContent=muted?'🔇':'🔊';document.getElementById('mutebtn').onclick=e=>{muted=!muted;Store.set('twmuted',muted?'1':'0');e.currentTarget.textContent=muted?'🔇':'🔊';if(curAudio)curAudio.muted=muted;};
+document.getElementById('mutebtn').textContent=muted?'🔇':'🔊';document.getElementById('mutebtn').onclick=e=>{muted=!muted;saveState();e.currentTarget.textContent=muted?'🔇':'🔊';if(curAudio)curAudio.muted=muted;if(voiceGain)voiceGain.gain.value=muted?0:1;};
 document.getElementById('coins').textContent='🪙'+coins;
 function updStats(){const st=document.getElementById('stats');st.textContent='🍖'+satiety+' ⚡'+energy;st.style.background=satiety>100?'#fecaca':(satiety<30||energy<30)?'#fed7aa':'#fff';
 document.getElementById('man').style.transform='';if(mode==='idle'&&satiety>100)man.src=getIdleSrc();document.getElementById('slimbtn').style.display=satiety>100?'':'none';
 saveState();}
-updStats();document.getElementById('slimbtn').onclick=()=>{if(mode!=='idle')return;if(energy<15){show('sad','冇體力減肥，瞓覺先啦。','shake');return;}energy-=15;satiety=80;updStats();show('wink','瘦返喇！','wiggle');};
+updStats();document.getElementById('slimbtn').onclick=()=>{if(mode!=='idle')return;if(energy<15){show('sad','冇體力減肥，瞓覺先啦。','shake');return;}energy-=15;satiety=80;stat.slimCount++;updStats();if(stat.slimCount>=3)unlockAch('slim_3');show('wink','瘦返喇！','wiggle');};
 
+function renderAch(){document.getElementById('achgrid').innerHTML=ACH.map(a=>{const p=a.prog();const done=!!ach[a.id];
+return '<div class="achcell'+(done?'':' locked')+'">'+(done?'✓ ':'')+a.name+' 🪙'+a.reward+'<small>'+a.desc+' · '+(done?p[1]+'/'+p[1]:p[0]+'/'+p[1])+'</small></div>';}).join('');}
+document.getElementById('achbtn').onclick=()=>{if(isStartingMic||mode==='recording'){stopRecording(true);return;}if(mode==='sleeping'||mode==='mad'||mode==='minigame')return;renderAch();document.getElementById('achmenu').style.display='flex';achSeen=true;saveState();};
+document.getElementById('achclose').onclick=()=>{document.getElementById('achmenu').style.display='none';};
+document.getElementById('achmenu').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.style.display='none';});
+updateAchDot();
 document.getElementById('creplay').onclick=()=>{if(!startGame('catch')){stopCatcher();setMode('idle');show('sad','冇體力喇。','shake');}};
 })();
 </script></body>
