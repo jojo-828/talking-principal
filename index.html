@@ -48,7 +48,7 @@ button.act:active{transform:scale(.94)}
 </head>
 <body>
 <div id="phone">
-  <div id="top"><div id="title">Talking Wong <small style="font-weight:600;color:#667">v1.0</small></div><button class="act" id="bgbtn"><span>🖼️</span>背景</button><div id="hearts" style="font-size:18px">❤️❤️❤️</div><div id="bubble">撳我啦。</div></div>
+  <div id="top"><div id="title">Talking Wong <small style="font-weight:600;color:#667">v1.1</small></div><button class="act" id="bgbtn"><span>🖼️</span>背景</button><div id="hearts" style="font-size:18px">❤️❤️❤️</div><div id="bubble">撳我啦。</div></div>
   <div id="stage">
     <div id="char-box"><div id="manwrap"><div id="manfx"><img id="man" src="wink.webp" alt="校長"></div></div>
     <div class="zone" id="zhead" data-part="head"></div>
@@ -220,5 +220,5 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft')cX=Math.max(30,cX-20);
  if(e.key==='ArrowRight')cX=Math.min(330,cX+20);
 });
-</script></body>
+</script><script>setInterval(()=>{let e=document.getElementById('coins');if(e)e.textContent='🪙'+coins;},500);</script></body>
 </html>
