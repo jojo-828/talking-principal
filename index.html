@@ -48,7 +48,7 @@ button.act:active{transform:scale(.94)}
 </head>
 <body>
 <div id="phone">
-  <div id="top"><div id="title">Talking Wong <small style="font-weight:600;color:#667">v1.6</small></div><button class="act" id="bgbtn"><span>🖼️</span>背景</button><span id="stats" style="background:#fff;border-radius:999px;padding:5px 10px;font-weight:700">🍖80 ⚡80</span><span id="coins" style="background:#fff;border-radius:999px;padding:5px 10px;font-weight:700">🪙0</span><button id="mutebtn" style="border:0;background:#fff;border-radius:999px;padding:5px 10px">🔊</button><div id="hearts" style="font-size:18px">❤️❤️❤️</div><div id="bubble">撳我啦。</div></div>
+  <div id="top"><div id="title">Talking Wong <small style="font-weight:600;color:#667">v1.9</small></div><button class="act" id="bgbtn"><span>🖼️</span>背景</button><span id="stats" style="background:#fff;border-radius:999px;padding:5px 10px;font-weight:700">🍖80 ⚡80</span><button id="slimbtn" style="display:none;border:0;background:#ffe9c9;border-radius:999px;padding:5px 12px;font-weight:700">一鍵瘦身</button><span id="coins" style="background:#fff;border-radius:999px;padding:5px 10px;font-weight:700">🪙0</span><button id="mutebtn" style="border:0;background:#fff;border-radius:999px;padding:5px 10px">🔊</button><div id="hearts" style="font-size:18px">❤️❤️❤️</div><div id="bubble">撳我啦。</div></div>
   <div id="stage">
     <div id="char-box"><div id="manwrap"><div id="manfx"><img id="man" src="wink.webp" alt="校長"></div></div>
     <div class="zone" id="zhead" data-part="head"></div>
@@ -57,7 +57,7 @@ button.act:active{transform:scale(.94)}
     </div>
   <div id="hint">👆 試下撳頭、肚、腳</div></div>
   <div id="dim"></div>
-  <div id="controls"><div id="foodmenu"><button data-food="丸子串" data-emoji="🍡"><span>🍡</span>丸子串</button><button data-food="餃子" data-emoji="🥟"><span>🥟</span>餃子</button><button data-food="珍珠奶茶" data-emoji="🧋"><span>🧋</span>珍珠奶茶</button><button data-food="鉛筆" data-emoji="✏️"><span>✏️</span>鉛筆</button><button data-food="書" data-emoji="📚"><span>📚</span>書</button><button data-food="咖啡" data-emoji="☕"><span>☕</span>咖啡</button></div>
+  <div id="controls"><div id="foodmenu"><button data-food="丸子串" data-emoji="🍡"><span>🍡</span>丸子串</button><button data-food="餃子" data-emoji="🥟"><span>🥟</span>餃子</button><button data-food="珍珠奶茶" data-emoji="🧋"><span>🧋</span>珍珠奶茶</button><button data-food="漢堡包" data-emoji="🍔"><span>🍔</span>漢堡包</button><button data-food="蛋糕" data-emoji="🍰"><span>🍰</span>蛋糕</button><button data-food="咖啡" data-emoji="☕"><span>☕</span>咖啡</button></div>
   <div id="bar">
     <button class="act" id="talk"><span>🎤</span>講嘢</button>
     <button class="act" id="feed"><span>🍔</span>餵食</button>
@@ -122,7 +122,8 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#foodmenu')&&!
 foodmenu.querySelectorAll('button').forEach(b=>b.onclick=e=>{foodmenu.classList.remove('open');const f=b.dataset.food,em=b.dataset.emoji;
   if(f==='鉛筆')show('surprised','鉛筆唔食得㗎！','jump',em,e);
   else if(f==='書')show('think','書要自己睇，唔好餵我。','',em,e);
-  else show('happy','多謝，'+f+'幾好食。','wiggle',em,e);});
+  else{satiety=Math.min(160,satiety+(f==='咖啡'?3:12));updStats();document.getElementById('slimbtn').onclick=()=>{satiety=80;updStats();bubble.textContent='瘦返喇！';};
+show('happy',satiety>145?'我已經肥到件西裝都爆鈕喇！':satiety>130?'唔好再餵喇，我肥咗好多……':satiety>115?'肚腩出晒嚟喇……':satiety>100?'有啲飽，再食就肥喇。':'多謝，'+f+'幾好食。','wiggle',em,e);}});
 document.getElementById('sleepbtn').onclick=()=>{clearTimers();sleeping=true;document.getElementById('dim').classList.add('on');man.src=imgs.sleep.src;bubble.textContent='瞓一陣先……💤';
   timer=setTimeout(()=>{sleeping=false;document.getElementById('dim').classList.remove('on');man.src=imgs.wink.src;bubble.textContent='瞓醒喇！';resetIdle();},6000);};
 const quotes=['同學，要守紀律。','我今日未飲咖啡，唔好搞我。','功課做完未？未就唔好撳我。','校長都想放假。','你再篤我，我就記你大過。','呢間學校我話事。','我件西裝好貴，唔好整污糟。','邊個喺走廊跑？係我。','開會開到想瞓覺。','你知唔知校長室張梳化幾舒服？'];
@@ -222,5 +223,10 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft')cX=Math.max(30,cX-20);
  if(e.key==='ArrowRight')cX=Math.min(330,cX+20);
 });
-</script><script>let muted=false;document.getElementById('mutebtn').onclick=e=>{muted=!muted;e.target.textContent=muted?'🔇':'🔊';};const _beep=beep;beep=function(f,d){if(!muted)_beep(f,d);};</script><script>document.getElementById('coins').textContent='🪙'+coins;</script><script>let hunger=80,energy=80;function updStats(){document.getElementById('stats').textContent='🍖'+hunger+' ⚡'+energy;}updStats();</script><script>document.getElementById('creplay').onclick=()=>{document.getElementById('cover').style.display='none';cScore=0;cItems=[];cLives=3;cFrame=0;cOver=false;cX=180;cLast=0;document.getElementById('cscore').textContent=0;document.getElementById('clives').textContent=3;cOn=true;cLoop();};</script></body>
+</script><script>let muted=false;document.getElementById('mutebtn').onclick=e=>{muted=!muted;e.target.textContent=muted?'🔇':'🔊';};const _beep=beep;beep=function(f,d){if(!muted)_beep(f,d);};</script><script>document.getElementById('coins').textContent='🪙'+coins;</script><script>let satiety=parseInt(localStorage.getItem('twsat')||'50'),energy=80;
+function updStats(){document.getElementById('stats').textContent='🍖'+satiety+' ⚡'+energy;
+document.getElementById('man').style.transform='';if(satiety>145)man.src='fat3.webp';else if(satiety>130)man.src='fat2.webp';else if(satiety>100)man.src='fat1.webp';document.getElementById('slimbtn').style.display=satiety>100?'':'none';
+try{localStorage.setItem('twsat',satiety)}catch(e){}}
+updStats();
+</script><script>document.getElementById('creplay').onclick=()=>{document.getElementById('cover').style.display='none';cScore=0;cItems=[];cLives=3;cFrame=0;cOver=false;cX=180;cLast=0;document.getElementById('cscore').textContent=0;document.getElementById('clives').textContent=3;cOn=true;cLoop();};</script></body>
 </html>
