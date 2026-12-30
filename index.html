@@ -48,7 +48,7 @@ button.act:active{transform:scale(.94)}
 </head>
 <body>
 <div id="phone">
-  <div id="top"><div id="title">Talking Wong <small style="font-weight:600;color:#667">v1.3</small></div><button class="act" id="bgbtn"><span>🖼️</span>背景</button><span id="stats" style="background:#fff;border-radius:999px;padding:5px 10px;font-weight:700">🍖80 ⚡80</span><span id="coins" style="background:#fff;border-radius:999px;padding:5px 10px;font-weight:700">🪙0</span><button id="mutebtn" style="border:0;background:#fff;border-radius:999px;padding:5px 10px">🔊</button><div id="hearts" style="font-size:18px">❤️❤️❤️</div><div id="bubble">撳我啦。</div></div>
+  <div id="top"><div id="title">Talking Wong <small style="font-weight:600;color:#667">v1.5</small></div><button class="act" id="bgbtn"><span>🖼️</span>背景</button><span id="stats" style="background:#fff;border-radius:999px;padding:5px 10px;font-weight:700">🍖80 ⚡80</span><span id="coins" style="background:#fff;border-radius:999px;padding:5px 10px;font-weight:700">🪙0</span><button id="mutebtn" style="border:0;background:#fff;border-radius:999px;padding:5px 10px">🔊</button><div id="hearts" style="font-size:18px">❤️❤️❤️</div><div id="bubble">撳我啦。</div></div>
   <div id="stage">
     <div id="char-box"><div id="manwrap"><div id="manfx"><img id="man" src="wink.webp" alt="校長"></div></div>
     <div class="zone" id="zhead" data-part="head"></div>
@@ -69,7 +69,7 @@ button.act:active{transform:scale(.94)}
 <div style="background:#fff;border-radius:20px;padding:24px;text-align:center;width:78vw;max-width:320px">
 <div style="font-size:20px;font-weight:700;margin-bottom:16px">玩邊隻小遊戲？</div>
 <button id="pickrun" style="display:block;width:100%;border:0;border-radius:14px;padding:16px;background:#eef1f3;font-size:18px;margin-bottom:10px">🏃 跑酷</button>
-<button id="pickcatch" style="display:block;width:100%;border:0;border-radius:14px;padding:16px;background:#eef1f3;font-size:18px;margin-bottom:10px">✏️ 接粉筆</button>
+<button id="pickcatch" style="display:block;width:100%;border:0;border-radius:14px;padding:16px;background:#eef1f3;font-size:18px;margin-bottom:10px">✏️ 接現金</button>
 <button id="pickcancel" style="border:0;background:none;color:#888;font-size:15px">取消</button>
 </div></div><script>
 const keys=['happy','angry','surprised','sad','wink','talk','think','sleep'];
@@ -156,7 +156,7 @@ document.getElementById('talk').onclick=async e=>{
 let coins=Math.max(0,parseInt((()=>{try{return localStorage.getItem('twcoins')}catch(e){return 0}})()||'0',10)||0);const Store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 </script><script>
 const rimgs={};
-['run1','jump','fall','chair','duck','eraser'].forEach(n=>{const i=new Image();i.src=n+'.webp';rimgs[n]=i;});
+['run1','jump','fall','chair','duck','eraser','catch','iron'].forEach(n=>{const i=new Image();i.src=n+'.webp';rimgs[n]=i;});
 let rOn=false,rDuck=false,rPress=0,rY=0,rV=0,rObs=[],rScore=0,rSpeed=5,rFrame=0,rDead=false;
 const rc=document.getElementById('rcanvas'),rx=rc.getContext('2d');
 function rReset(){document.getElementById('rreplay').style.display='none';rDuck=false;rFrame=0;rHolding=false;document.getElementById('rbest').textContent=localStorage.getItem('twbest')||0;rY=0;rV=0;rObs=[];rScore=0;rSpeed=5;rDead=false;}
@@ -188,20 +188,20 @@ document.getElementById('rduck').addEventListener('pointerdown',e=>{e.stopPropag
 ['pointercancel','pointerleave'].forEach(ev=>document.getElementById('rduck').addEventListener(ev,()=>{rDuck=false;}));
 document.getElementById('rduck').addEventListener('pointerup',e=>{e.stopPropagation();rDuck=false;});
 </script><div id="catcher" style="position:fixed;inset:0;background:#b5b8ba;display:none;flex-direction:column;align-items:center;justify-content:flex-end;padding-top:8vh;padding-bottom:env(safe-area-inset-bottom);z-index:50;font-family:system-ui;box-sizing:border-box">
-<div style="font-size:22px;font-weight:700">接粉筆 <span id="cscore">0</span> ❤️<span id="clives">3</span> 最高<span id="cbest">0</span></div>
+<div style="font-size:22px;font-weight:700">接現金 <span id="cscore">0</span> ❤️<span id="clives">3</span> 最高<span id="cbest">0</span></div>
 <canvas id="ccanvas" width="720" height="600" style="aspect-ratio:6/5;width:min(100vw,480px,calc(62dvh*6/5));margin-top:auto;height:auto;background:#b5b8ba;touch-action:none"></canvas>
-<div style="font-size:14px;color:#444">左右拖校長，接住粉筆，唔好接粉筆擦</div>
-<button id="cclose" style="margin-top:auto;margin-bottom:40px;border:0;border-radius:999px;padding:12px 28px;background:#fff;font-size:16px">返去</button>
+<div style="font-size:14px;color:#444">左右拖校長，接住現金，唔好接鐵砧</div>
+<div id="cover" style="display:none;position:absolute;inset:0;background:rgba(16,24,40,.65);align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#fff;z-index:5"><div style="background:rgba(34,40,55,.95);border-radius:20px;padding:28px 36px;text-align:center"><div id="cfinal" style="font-size:20px;font-weight:700;margin-bottom:16px"></div><button id="creplay" style="border:0;border-radius:999px;padding:12px 32px;background:linear-gradient(135deg,#ff8a5b,#ff5b7f);color:#fff;font-size:17px;font-weight:700">再玩</button></div></div><button id="cclose" style="margin-top:auto;margin-bottom:40px;border:0;border-radius:999px;padding:12px 28px;background:#fff;font-size:16px">返去</button>
 </div><script>
 let cOn=false,cX=180,cItems=[],cScore=0,cFrame=0,cLives=3,cOver=false,cDrag=false;
 const cc=document.getElementById('ccanvas'),cx=cc.getContext('2d');
 let cLast=0;function cLoop(now){if(!cOn)return;const dt=Math.min(((now||performance.now())-(cLast||now||performance.now()))/16.7,3)||1;cLast=now||performance.now();window._cdt=dt;cFrame++;cx.setTransform(2,0,0,2,0,0);cx.clearRect(0,0,360,300);
  if(cFrame%45===0)cItems.push({x:20+Math.random()*320,y:-20,bad:Math.random()<0.25});
  cItems.forEach(i=>i.y+=Math.min(3+cScore/20,9)*window._cdt);
- cItems=cItems.filter(i=>{if(i.y>225&&i.y<298&&Math.abs(i.x-cX)<35){if(i.bad){cLives=Math.max(0,cLives-1);document.getElementById('clives').textContent=cLives;if(cLives<=0&&!cOver){cOver=true;cOn=false;const b=+localStorage.getItem('twcbest')||0;if(cScore>b)localStorage.setItem('twcbest',cScore);document.getElementById('cbest').textContent=Math.max(b,cScore);coins+=Math.floor(cScore/3);try{localStorage.setItem('twcoins',coins)}catch(e){}document.getElementById('coins').textContent='🪙'+coins;alert('完場！分數'+cScore+' 最高'+Math.max(b,cScore)+' 賺咗'+Math.floor(cScore/3)+'蚊');}}else cScore++;document.getElementById('cscore').textContent=cScore;return false;}if(i.y>=305&&!i.bad){cLives=Math.max(0,cLives-1);document.getElementById('clives').textContent=cLives;if(cLives<=0&&!cOver){cOver=true;cOn=false;const b=+localStorage.getItem('twcbest')||0;if(cScore>b)localStorage.setItem('twcbest',cScore);document.getElementById('cbest').textContent=Math.max(b,cScore);coins+=Math.floor(cScore/3);try{localStorage.setItem('twcoins',coins)}catch(e){}document.getElementById('coins').textContent='🪙'+coins;alert('完場！分數'+cScore+' 最高'+Math.max(b,cScore)+' 賺咗'+Math.floor(cScore/3)+'蚊');}}return i.y<305;});
+ cItems=cItems.filter(i=>{if(i.y>225&&i.y<298&&Math.abs(i.x-cX)<35){if(i.bad){cLives=Math.max(0,cLives-1);document.getElementById('clives').textContent=cLives;if(cLives<=0&&!cOver){cOver=true;cOn=false;const b=+localStorage.getItem('twcbest')||0;if(cScore>b)localStorage.setItem('twcbest',cScore);document.getElementById('cbest').textContent=Math.max(b,cScore);coins+=Math.floor(cScore/3);try{localStorage.setItem('twcoins',coins)}catch(e){}document.getElementById('coins').textContent='🪙'+coins;document.getElementById('cfinal').innerHTML='完場！<br>分數 '+cScore+' ／ 最高 '+Math.max(b,cScore)+'<br>賺咗 '+Math.floor(cScore/3)+' 蚊 🪙';document.getElementById('cover').style.display='flex';}}else cScore++;document.getElementById('cscore').textContent=cScore;return false;}if(i.y>=305&&!i.bad){cLives=Math.max(0,cLives-1);document.getElementById('clives').textContent=cLives;if(cLives<=0&&!cOver){cOver=true;cOn=false;const b=+localStorage.getItem('twcbest')||0;if(cScore>b)localStorage.setItem('twcbest',cScore);document.getElementById('cbest').textContent=Math.max(b,cScore);coins+=Math.floor(cScore/3);try{localStorage.setItem('twcoins',coins)}catch(e){}document.getElementById('coins').textContent='🪙'+coins;document.getElementById('cfinal').innerHTML='完場！<br>分數 '+cScore+' ／ 最高 '+Math.max(b,cScore)+'<br>賺咗 '+Math.floor(cScore/3)+' 蚊 🪙';document.getElementById('cover').style.display='flex';}}return i.y<305;});
  cx.font='28px system-ui';cx.textAlign='center';
- cItems.forEach(i=>cx.fillText(i.bad?'🧽':'✏️',i.x,i.y));
- if(rimgs.run1.complete&&rimgs.run1.naturalWidth>0){const hh=90,ww=hh*rimgs.run1.width/rimgs.run1.height;cx.fillStyle='#9a9da0';cx.fillRect(0,292,360,3);cx.drawImage(rimgs.run1,cX-ww/2,292-hh,ww,hh);}
+ cItems.forEach(i=>{if(i.bad&&rimgs.iron&&rimgs.iron.complete&&rimgs.iron.naturalWidth>0)cx.drawImage(rimgs.iron,i.x-18,i.y-18,36,36);else cx.fillText('💵',i.x,i.y);});
+ if(rimgs.catch&&rimgs.catch.complete&&rimgs.catch.naturalWidth>0){const hh=110,ww=hh*rimgs.catch.width/rimgs.catch.height;cx.fillStyle='#9a9da0';cx.fillRect(0,292,360,3);cx.drawImage(rimgs.catch,cX-ww/2,292-hh,ww,hh);}
  requestAnimationFrame(cLoop);}
 cc.addEventListener('pointerdown',e=>{try{cc.setPointerCapture(e.pointerId)}catch(_){}cDrag=true;const r=cc.getBoundingClientRect();cX=Math.max(30,Math.min(330,(e.clientX-r.left)/r.width*360));});
 cc.addEventListener('pointermove',e=>{if(!cDrag)return;const r=cc.getBoundingClientRect();cX=Math.max(30,Math.min(330,(e.clientX-r.left)/r.width*360));});
@@ -222,5 +222,5 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft')cX=Math.max(30,cX-20);
  if(e.key==='ArrowRight')cX=Math.min(330,cX+20);
 });
-</script><script>let muted=false;document.getElementById('mutebtn').onclick=e=>{muted=!muted;e.target.textContent=muted?'🔇':'🔊';};const _beep=beep;beep=function(f,d){if(!muted)_beep(f,d);};</script><script>document.getElementById('coins').textContent='🪙'+coins;</script><script>let hunger=80,energy=80;function updStats(){document.getElementById('stats').textContent='🍖'+hunger+' ⚡'+energy;}updStats();</script></body>
+</script><script>let muted=false;document.getElementById('mutebtn').onclick=e=>{muted=!muted;e.target.textContent=muted?'🔇':'🔊';};const _beep=beep;beep=function(f,d){if(!muted)_beep(f,d);};</script><script>document.getElementById('coins').textContent='🪙'+coins;</script><script>let hunger=80,energy=80;function updStats(){document.getElementById('stats').textContent='🍖'+hunger+' ⚡'+energy;}updStats();</script><script>document.getElementById('creplay').onclick=()=>{document.getElementById('cover').style.display='none';cScore=0;cItems=[];cLives=3;cFrame=0;cOver=false;cX=180;cLast=0;document.getElementById('cscore').textContent=0;document.getElementById('clives').textContent=3;cOn=true;cLoop();};</script></body>
 </html>
