@@ -71,7 +71,7 @@ button{touch-action:none;-webkit-tap-highlight-color:transparent}button:active{t
 </head>
 <body>
 <div id="phone">
-  <div id="top"><div id="title">Talking Wong <small style="font-weight:600;color:#667">v0.9.3-beta</small></div><span id="stats" style="background:#fff;border-radius:999px;padding:5px 10px;font-weight:700">🍖50 ⚡80</span><button id="slimbtn" style="display:none;border:0;background:#ffe9c9;border-radius:999px;padding:5px 12px;font-weight:700">一鍵瘦身</button><span id="coins" style="background:#fff;border-radius:999px;padding:5px 10px;font-weight:700">🪙0</span><button class="icon-btn" id="mutebtn">🔊</button><button class="icon-btn" id="achbtn" title="成就">🏆<span id="achdot"></span></button><div id="hearts" style="font-size:18px">❤️❤️❤️</div></div>
+  <div id="top"><div id="title">Talking Wong <small style="font-weight:600;color:#667">v0.9.4-beta</small></div><span id="stats" style="background:#fff;border-radius:999px;padding:5px 10px;font-weight:700">🍖50 ⚡80</span><button id="slimbtn" style="display:none;border:0;background:#ffe9c9;border-radius:999px;padding:5px 12px;font-weight:700">一鍵瘦身</button><span id="coins" style="background:#fff;border-radius:999px;padding:5px 10px;font-weight:700">🪙0</span><button class="icon-btn" id="mutebtn">🔊</button><button class="icon-btn" id="achbtn" title="成就">🏆<span id="achdot"></span></button><div id="hearts" style="font-size:18px">❤️❤️❤️</div></div>
   <div id="bubble-wrap"><div id="bubble">撳我啦。</div></div>
   <div id="stage">
     <div id="char-box"><div id="manwrap"><div id="manfx"><img id="man" src="wink.webp" alt="校長"></div></div>
@@ -79,12 +79,12 @@ button{touch-action:none;-webkit-tap-highlight-color:transparent}button:active{t
     <div class="zone" id="zbelly" data-part="belly"></div>
     <div class="zone" id="zfeet" data-part="feet"></div>
     </div>
-  <div id="hint">👆 試下撳頭、肚、腳</div><button id="quotebtn" title="校長金句">💬 金句</button></div>
+  <div id="hint">👆 試下撳頭、肚、腳</div><button id="quotebtn" title="校長金句">💬 金句</button><button id="bgbtn" title="切換背景" style="position:absolute;top:52px;right:10px;z-index:9;border:1px solid #ffffff99;border-radius:999px;background:#ffffffdd;padding:7px 12px;font-size:14px;font-weight:700;color:#223;box-shadow:0 3px 10px rgba(0,0,0,.12)">🖼️ 背景</button></div>
   <div id="dim"></div>
   <div id="controls"><div id="foodmenu"><button data-food="丸子串" data-emoji="🍡"><span>🍡</span>丸子串<small style="display:block;font-weight:600;color:#667">🪙3 · 🍖+8</small></button><button data-food="餃子" data-emoji="🥟"><span>🥟</span>餃子<small style="display:block;font-weight:600;color:#667">🪙3 · 🍖+8</small></button><button data-food="珍珠奶茶" data-emoji="🧋"><span>🧋</span>珍珠奶茶<small style="display:block;font-weight:600;color:#667">🪙3 · 🍖+8</small></button><button data-food="漢堡包" data-emoji="🍔"><span>🍔</span>漢堡包<small style="display:block;font-weight:600;color:#667">🪙8 · 🍖+24</small></button><button data-food="蛋糕" data-emoji="🍰"><span>🍰</span>蛋糕<small style="display:block;font-weight:600;color:#667">🪙8 · 🍖+24</small></button><button data-food="咖啡" data-emoji="☕"><span>☕</span>咖啡<small style="display:block;font-weight:600;color:#667">🪙5 · ⚡+25 · 🍖+3</small></button></div>
   <div id="bar">
     <button class="act" id="talk"><span>🎤</span>講嘢</button>
-    <button class="act" id="feed"><span>🍔</span>餵食</button><button class="act" id="bgbtn"><span>🖼️</span>背景</button>
+    <button class="act" id="feed"><span>🍔</span>餵食</button>
     
     <button class="act" id="gamebtn"><span>🏃</span>小遊戲</button><button class="act" id="sleepbtn"><span>😴</span>瞓覺</button>
   </div></div>
@@ -296,7 +296,7 @@ document.getElementById('talk').onclick=async e=>{
     rec=localRec;
     localRec.start();
   }catch(err){stream.getTracks().forEach(t=>t.stop());if(rec===localRec)rec=null;isStartingMic=false;playFallbackQuote();return;}
-  setMode('recording');
+  setMode('recording');man.src='listen.webp';
   btn.classList.add('recording');btn.innerHTML='<span>⏹</span>講完撳停';bubble.textContent='講啦，我聽緊……';
   recTimer=setTimeout(()=>{if(rec===localRec&&localRec.state==='recording')stopRecording(false);},15000);
 };
