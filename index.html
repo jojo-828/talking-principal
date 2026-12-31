@@ -157,7 +157,7 @@ const ACH=[
 function saveState(){coins=clampInt(coins,0,999999,0);satiety=clampInt(satiety,0,160,50);energy=clampInt(energy,0,100,80);best=clampInt(best,0,999999,0);cbest=clampInt(cbest,0,999999,0);
 Store.set('twcoins',coins);Store.set('twsat',satiety);Store.set('twenergy',energy);Store.set('twbest',best);Store.set('twcbest',cbest);Store.set('twmuted',muted?'1':'0');Store.set('twbg',bgOn?'1':'0');
 Store.set('tw_save_v1',JSON.stringify({schemaVersion:2,coins,sat:satiety,energy,best,cbest,muted,bg:bgOn,ach,achSeen,stat}));
-document.getElementById('coins').textContent='🪙'+coins;updateAchDot();show('happy','祝咁多位同學仔新年快樂!','wiggle','🎉');}
+document.getElementById('coins').textContent='🪙'+coins;updateAchDot();}
 function updateAchDot(){const d=document.getElementById('achdot');if(d)d.style.display=achSeen?'none':'block';}
 const toastQueue=[];let toastBusy=false;
 function showToast(text){toastQueue.push(text);if(toastBusy)return;toastBusy=true;const el=document.getElementById('toast');
